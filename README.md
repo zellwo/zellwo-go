@@ -66,16 +66,16 @@ func main() {
 
 All 18 Basic API operations are available in v0.1.0. Use the [JavaScript widget](https://www.zellwo.com/docs/js/) for browser chat and tracking.
 
-| What you can do | Methods |
-| --- | --- |
-| Find, create, update or delete a contact. | `Contacts.Get`<br>`Contacts.Upsert`<br>`Contacts.Delete` |
-| Add a contact to a list or remove them. | `Contacts.AddToList`<br>`Contacts.RemoveFromList` |
-| Look up a company or sync its details. | `Companies.Get`<br>`Companies.Upsert` |
-| Read, sync or remove catalogue items. | `Products.Get`<br>`Products.Upsert`<br>`Products.Delete` |
-| List conversations, read a thread or record a new conversation. | `Conversations.List`<br>`Conversations.Get`<br>`Conversations.Record` |
-| Reply to a thread or change its status. | `Conversations.Reply`<br>`Conversations.SetStatus` |
-| Send an email or SMS. | `Messages.Send` |
-| Log one event or a batch of up to 100. | `Events.Log`<br>`Events.LogBatch` |
+| Basic API methods |
+| --- |
+| **Find, create, update or delete a contact.**<br>`Contacts.Get` `Contacts.Upsert` `Contacts.Delete` |
+| **Add a contact to a list or remove them.**<br>`Contacts.AddToList` `Contacts.RemoveFromList` |
+| **Look up a company or sync its details.**<br>`Companies.Get` `Companies.Upsert` |
+| **Read, sync or remove catalogue items.**<br>`Products.Get` `Products.Upsert` `Products.Delete` |
+| **List conversations, read a thread or record a new conversation.**<br>`Conversations.List` `Conversations.Get` `Conversations.Record` |
+| **Reply to a thread or change its status.**<br>`Conversations.Reply` `Conversations.SetStatus` |
+| **Send an email or SMS.**<br>`Messages.Send` |
+| **Log one event or a batch of up to 100.**<br>`Events.Log` `Events.LogBatch` |
 
 ## Working with the client
 
