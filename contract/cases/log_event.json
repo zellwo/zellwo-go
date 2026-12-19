@@ -1,0 +1,23 @@
+{
+  "operationId": "log_event",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/events",
+    "query": {},
+    "body": {
+      "event": "pageview",
+      "external_id": "shop-42",
+      "plan": "pro",
+      "timestamp": 1700000000000
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

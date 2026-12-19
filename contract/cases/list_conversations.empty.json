@@ -1,0 +1,23 @@
+{
+  "operationId": "list_conversations",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/conversations",
+    "query": {
+      "external_id": "unknown"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "items": [],
+        "count": 0
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

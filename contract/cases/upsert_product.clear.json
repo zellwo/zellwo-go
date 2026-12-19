@@ -1,0 +1,48 @@
+{
+  "operationId": "upsert_product",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/products",
+    "query": {},
+    "body": {
+      "sku": "S/M & L",
+      "price": null
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "sku": "S/M & L",
+        "title": "Blue shirt",
+        "price": null,
+        "stock_quantity": 0,
+        "is_active": false,
+        "currency": "EUR",
+        "id": "3924d3ab-1111-4000-ab12-000000000001",
+        "attributes": {
+          "colour": "blue"
+        },
+        "availability": "out_of_stock",
+        "availability_date": null,
+        "brand": "",
+        "category": "",
+        "condition": "new",
+        "description": "",
+        "external_id": "",
+        "group_key": "",
+        "gtin": "",
+        "image_url": null,
+        "images": [],
+        "mpn": "",
+        "sale_price": null,
+        "sale_price_until": null,
+        "url": ""
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

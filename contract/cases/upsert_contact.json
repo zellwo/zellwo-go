@@ -1,0 +1,54 @@
+{
+  "operationId": "upsert_contact",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/contacts",
+    "query": {},
+    "body": {
+      "external_id": "shop-42",
+      "email": "alex+shop@example.com",
+      "email_verified": false,
+      "marketing_opt_out": false,
+      "properties": {
+        "plan": "pro"
+      }
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "external_id": "shop-42",
+        "email": "alex+shop@example.com",
+        "email_verified": false,
+        "id": "3924d3ab-1111-4000-ab12-000000000001",
+        "blocked": false,
+        "company": null,
+        "conversation_count": 0,
+        "created_at": "2026-12-19T10:00:00Z",
+        "crm_stage": null,
+        "crm_status": null,
+        "event_count": 0,
+        "first_name": null,
+        "last_name": null,
+        "initial_properties": {
+          "plan": "pro"
+        },
+        "is_business": false,
+        "is_online": false,
+        "marketing_opt_out": false,
+        "marketing_opt_out_at": null,
+        "phone": null,
+        "phone_verified": false,
+        "profile": "",
+        "properties": {
+          "plan": "pro"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

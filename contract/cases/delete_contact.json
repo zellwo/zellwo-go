@@ -1,0 +1,19 @@
+{
+  "operationId": "delete_contact",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/contacts",
+    "query": {
+      "external_id": "shop-42"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

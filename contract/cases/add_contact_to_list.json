@@ -1,0 +1,28 @@
+{
+  "operationId": "add_contact_to_list",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/contacts/lists/3924d3ab-1111-4000-ab12-000000000001",
+    "query": {},
+    "body": {
+      "contact": {
+        "external_id": "shop-42"
+      }
+    }
+  },
+  "pathParams": {
+    "list_id": "3924d3ab-1111-4000-ab12-000000000001"
+  },
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "added": false,
+        "member_count": 1
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

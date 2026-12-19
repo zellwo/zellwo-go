@@ -1,0 +1,19 @@
+{
+  "operationId": "delete_product",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/products",
+    "query": {
+      "sku": "S/M & L"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

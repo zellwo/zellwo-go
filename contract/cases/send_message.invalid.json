@@ -1,0 +1,27 @@
+{
+  "operationId": "send_message",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/messages",
+    "query": {},
+    "body": {
+      "contact": {
+        "email": "oops"
+      },
+      "body": "Hello"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 422,
+      "body": {
+        "detail": "Not a valid email address",
+        "field": "contact.email"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

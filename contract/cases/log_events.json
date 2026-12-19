@@ -1,0 +1,32 @@
+{
+  "operationId": "log_events",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/events/batch",
+    "query": {},
+    "body": [
+      {
+        "event": "pageview",
+        "external_id": "shop-42",
+        "plan": "pro",
+        "timestamp": 1700000000000
+      },
+      {
+        "event": "purchase",
+        "external_id": "shop-42",
+        "order_id": "order-93",
+        "amount": 49.95,
+        "currency": "EUR"
+      }
+    ]
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

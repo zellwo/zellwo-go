@@ -1,0 +1,25 @@
+{
+  "operationId": "remove_contact_from_list",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/contacts/lists/3924d3ab-1111-4000-ab12-000000000001",
+    "query": {
+      "external_id": "shop-42"
+    }
+  },
+  "pathParams": {
+    "list_id": "3924d3ab-1111-4000-ab12-000000000001"
+  },
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "removed": true,
+        "member_count": 0
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

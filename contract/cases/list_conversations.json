@@ -1,0 +1,44 @@
+{
+  "operationId": "list_conversations",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/conversations",
+    "query": {
+      "external_id": "shop-42",
+      "limit": "10",
+      "offset": "0",
+      "status": "Open"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "3924d3ab-1111-4000-ab12-000000000001",
+            "number": 7,
+            "subject": "Size",
+            "category": null,
+            "contact": {
+              "external_id": "shop-42",
+              "name": "Alex",
+              "email": "alex+shop@example.com",
+              "phone": null
+            },
+            "created_at": "2026-12-19T10:00:00Z",
+            "updated_at": "2026-12-19T10:00:00Z",
+            "solved_at": null,
+            "external_reference": "order:93",
+            "status": "Open"
+          }
+        ],
+        "count": 1
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

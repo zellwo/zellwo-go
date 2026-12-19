@@ -1,0 +1,22 @@
+{
+  "operationId": "delete_product",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/products",
+    "query": {
+      "sku": "feed-1"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 409,
+      "body": {
+        "detail": "This sku belongs to a product synced from a catalogue feed; change it in the feed instead"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "operationId": "get_contact",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/contacts",
+    "query": {
+      "phone": "+37060000000"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "detail": "Contact not found"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

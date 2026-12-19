@@ -1,0 +1,49 @@
+{
+  "operationId": "record_conversation",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/conversations",
+    "query": {},
+    "body": {
+      "contact": {
+        "external_id": "shop-42"
+      },
+      "external_reference": "order:93",
+      "subject": "Size",
+      "message": {
+        "body": "Size check"
+      },
+      "idempotency_key": "order:93:size"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "conversation": {
+          "id": "3924d3ab-1111-4000-ab12-000000000001",
+          "number": 7,
+          "subject": "Size",
+          "category": null,
+          "contact": {
+            "external_id": "shop-42",
+            "name": "Alex",
+            "email": "alex+shop@example.com",
+            "phone": null
+          },
+          "created_at": "2026-12-19T10:00:00Z",
+          "updated_at": "2026-12-19T10:00:00Z",
+          "solved_at": null,
+          "external_reference": "order:93",
+          "status": "Open"
+        },
+        "created": true,
+        "message_id": "3924d3ab-1111-4000-ab12-000000000002"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

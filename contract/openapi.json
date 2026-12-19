@@ -1,0 +1,4167 @@
+{
+  "components": {
+    "schemas": {
+      "AttachmentIn": {
+        "additionalProperties": false,
+        "description": "One file, base64-encoded.",
+        "properties": {
+          "base64": {
+            "title": "Base64",
+            "type": "string"
+          },
+          "content_type": {
+            "default": "",
+            "description": "Ignored: the type is read from the bytes.",
+            "maxLength": 255,
+            "title": "Content Type",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "base64"
+        ],
+        "title": "AttachmentIn",
+        "type": "object"
+      },
+      "CompanyIn": {
+        "additionalProperties": false,
+        "description": "A company to create or update, keyed by its id in your system.",
+        "properties": {
+          "address": {
+            "default": "",
+            "title": "Address",
+            "type": "string"
+          },
+          "company_code": {
+            "default": "",
+            "title": "Company Code",
+            "type": "string"
+          },
+          "country": {
+            "default": "",
+            "title": "Country",
+            "type": "string"
+          },
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "external_id": {
+            "description": "The company's id in your own system.",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "External Id",
+            "type": "string"
+          },
+          "industry": {
+            "default": "",
+            "title": "Industry",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "default": "",
+            "title": "Phone",
+            "type": "string"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags"
+          },
+          "vat_code": {
+            "default": "",
+            "title": "Vat Code",
+            "type": "string"
+          },
+          "website": {
+            "default": "",
+            "title": "Website",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "external_id"
+        ],
+        "title": "CompanyIn",
+        "type": "object"
+      },
+      "CompanyOut": {
+        "description": "A company as the public API returns it.",
+        "properties": {
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "company_code": {
+            "title": "Company Code",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Taken from the website; contacts with an email at this domain are linked to the company.",
+            "title": "Domain",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "id": {
+            "description": "Zellwo's id of the company, read only.",
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "industry": {
+            "title": "Industry",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "properties": {
+            "additionalProperties": true,
+            "title": "Properties",
+            "type": "object"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "vat_code": {
+            "title": "Vat Code",
+            "type": "string"
+          },
+          "website": {
+            "title": "Website",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "external_id",
+          "name",
+          "website",
+          "domain",
+          "email",
+          "phone",
+          "address",
+          "country",
+          "vat_code",
+          "company_code",
+          "industry",
+          "tags",
+          "properties",
+          "created_at"
+        ],
+        "title": "CompanyOut",
+        "type": "object"
+      },
+      "ContactAddedOut": {
+        "description": "Whether the contact joined the list, and how many contacts it holds now.",
+        "properties": {
+          "added": {
+            "title": "Added",
+            "type": "boolean"
+          },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "added",
+          "member_count"
+        ],
+        "title": "ContactAddedOut",
+        "type": "object"
+      },
+      "ContactCompanyOut": {
+        "description": "The company a contact belongs to.",
+        "properties": {
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_id",
+          "name"
+        ],
+        "title": "ContactCompanyOut",
+        "type": "object"
+      },
+      "ContactIdentifiers": {
+        "description": "The identifiers naming one contact, as query parameters of a read or a delete: `external_id` is tried first, then `email`, then `phone`.",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The contact's id in your own system.",
+            "title": "External Id"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "International format, e.g. +37060000000.",
+            "title": "Phone"
+          }
+        },
+        "title": "ContactIdentifiers",
+        "type": "object"
+      },
+      "ContactIn": {
+        "additionalProperties": false,
+        "description": "A contact to create or update, with its properties, company and marketing consent.",
+        "properties": {
+          "company_external_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Links the contact to the company holding this id in your system.",
+            "title": "Company External Id"
+          },
+          "company_name": {
+            "default": "",
+            "description": "Links the contact to the company of this name, created when none matches.",
+            "maxLength": 255,
+            "title": "Company Name",
+            "type": "string"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "email_verified": {
+            "default": true,
+            "description": "False when the address is unproven, e.g. typed into a public form; it is stored as declared, never over a verified one.",
+            "title": "Email Verified",
+            "type": "boolean"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The contact's id in your own system.",
+            "title": "External Id"
+          },
+          "first_name": {
+            "default": "",
+            "maxLength": 100,
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Last Name",
+            "type": "string"
+          },
+          "marketing_opt_out": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "True unsubscribes the contact from every campaign, false resubscribes; left out, unchanged.",
+            "title": "Marketing Opt Out"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "International format, e.g. +37060000000.",
+            "title": "Phone"
+          },
+          "phone_verified": {
+            "default": true,
+            "description": "False when the number is unproven, e.g. typed into a public form; it is stored as declared, never over a verified one.",
+            "title": "Phone Verified",
+            "type": "boolean"
+          },
+          "properties": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your workspace-defined contact properties by key; each value must fit its definition.",
+            "title": "Properties"
+          }
+        },
+        "title": "ContactIn",
+        "type": "object"
+      },
+      "ContactOut": {
+        "description": "A contact as the public API returns it.",
+        "properties": {
+          "blocked": {
+            "description": "Messages from a blocked contact land in Spam without a reply.",
+            "title": "Blocked",
+            "type": "boolean"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContactCompanyOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversation_count": {
+            "title": "Conversation Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "crm_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crm Stage"
+          },
+          "crm_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crm Status"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The address used to reach the contact.",
+            "title": "Email"
+          },
+          "email_verified": {
+            "title": "Email Verified",
+            "type": "boolean"
+          },
+          "event_count": {
+            "title": "Event Count",
+            "type": "integer"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Name"
+          },
+          "id": {
+            "description": "Zellwo's id of the contact, read only.",
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "initial_properties": {
+            "additionalProperties": true,
+            "description": "The first value ever stored for each property.",
+            "title": "Initial Properties",
+            "type": "object"
+          },
+          "is_business": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Business"
+          },
+          "is_online": {
+            "title": "Is Online",
+            "type": "boolean"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          },
+          "marketing_opt_out": {
+            "title": "Marketing Opt Out",
+            "type": "boolean"
+          },
+          "marketing_opt_out_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marketing Opt Out At"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The number used to reach the contact.",
+            "title": "Phone"
+          },
+          "phone_verified": {
+            "title": "Phone Verified",
+            "type": "boolean"
+          },
+          "profile": {
+            "description": "The AI-researched summary of the contact.",
+            "title": "Profile",
+            "type": "string"
+          },
+          "properties": {
+            "additionalProperties": true,
+            "title": "Properties",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "external_id",
+          "email",
+          "email_verified",
+          "phone",
+          "phone_verified",
+          "first_name",
+          "last_name",
+          "company",
+          "properties",
+          "initial_properties",
+          "crm_status",
+          "crm_stage",
+          "marketing_opt_out",
+          "marketing_opt_out_at",
+          "blocked",
+          "is_business",
+          "profile",
+          "conversation_count",
+          "event_count",
+          "is_online",
+          "created_at"
+        ],
+        "title": "ContactOut",
+        "type": "object"
+      },
+      "ContactRef": {
+        "additionalProperties": false,
+        "description": "The contact a write is about: found by its identifiers, created when none matches.",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "email_verified": {
+            "default": true,
+            "description": "False when the address is unproven, e.g. typed into a public form; it is stored as declared, never over a verified one.",
+            "title": "Email Verified",
+            "type": "boolean"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The contact's id in your own system.",
+            "title": "External Id"
+          },
+          "first_name": {
+            "default": "",
+            "maxLength": 100,
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Last Name",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "International format, e.g. +37060000000.",
+            "title": "Phone"
+          },
+          "phone_verified": {
+            "default": true,
+            "description": "False when the number is unproven, e.g. typed into a public form; it is stored as declared, never over a verified one.",
+            "title": "Phone Verified",
+            "type": "boolean"
+          }
+        },
+        "title": "ContactRef",
+        "type": "object"
+      },
+      "ContactRemovedOut": {
+        "description": "Whether the contact left the list, and how many contacts it holds now.",
+        "properties": {
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "removed": {
+            "title": "Removed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed",
+          "member_count"
+        ],
+        "title": "ContactRemovedOut",
+        "type": "object"
+      },
+      "ContactSummary": {
+        "description": "The contact as other objects name it.",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          }
+        },
+        "required": [
+          "external_id",
+          "email",
+          "phone",
+          "name"
+        ],
+        "title": "ContactSummary",
+        "type": "object"
+      },
+      "ConversationDetailOut": {
+        "description": "A conversation with its last messages, oldest first, notes included.",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The category as `Department › Parent › Child`; null while unrouted.",
+            "title": "Category"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContactSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "external_reference": {
+            "title": "External Reference",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/MessageOut"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "number": {
+            "description": "The number your team sees in Zellwo, e.g. #3363; `id` is what the API takes.",
+            "title": "Number",
+            "type": "integer"
+          },
+          "solved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Solved At"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "subject",
+          "status",
+          "contact",
+          "external_reference",
+          "category",
+          "created_at",
+          "updated_at",
+          "solved_at",
+          "messages"
+        ],
+        "title": "ConversationDetailOut",
+        "type": "object"
+      },
+      "ConversationOut": {
+        "description": "A conversation with one contact.",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The category as `Department › Parent › Child`; null while unrouted.",
+            "title": "Category"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContactSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "external_reference": {
+            "title": "External Reference",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "number": {
+            "description": "The number your team sees in Zellwo, e.g. #3363; `id` is what the API takes.",
+            "title": "Number",
+            "type": "integer"
+          },
+          "solved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Solved At"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "subject",
+          "status",
+          "contact",
+          "external_reference",
+          "category",
+          "created_at",
+          "updated_at",
+          "solved_at"
+        ],
+        "title": "ConversationOut",
+        "type": "object"
+      },
+      "ConversationReplyIn": {
+        "additionalProperties": false,
+        "description": "A reply to the contact, or a note for your team.",
+        "properties": {
+          "attachments": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AttachmentIn"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "enum": [
+                  "email",
+                  "sms"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Omitted: the contact's own channel.",
+            "title": "Channel"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "internal": {
+            "default": false,
+            "description": "True: a note only your team sees; nothing is sent.",
+            "title": "Internal",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "ConversationReplyIn",
+        "type": "object"
+      },
+      "ConversationReplyOut": {
+        "description": "The written message, how it left (null when it did not), why not, and the conversation's status after it.",
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "message": {
+            "$ref": "#/components/schemas/MessageOut"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "sent": {
+            "title": "Sent",
+            "type": "boolean"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "required": [
+          "message",
+          "channel",
+          "sent",
+          "reason",
+          "status"
+        ],
+        "title": "ConversationReplyOut",
+        "type": "object"
+      },
+      "ConversationStatusIn": {
+        "additionalProperties": false,
+        "description": "The status to set.",
+        "properties": {
+          "status": {
+            "enum": [
+              "New",
+              "Open",
+              "Pending",
+              "On-Hold",
+              "Solved",
+              "Closed",
+              "Spam"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ConversationStatusIn",
+        "type": "object"
+      },
+      "ErrorOut": {
+        "description": "Every refusal: what was wrong, and the field it was about when there is one.",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Field"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorOut",
+        "type": "object"
+      },
+      "IngestEvent": {
+        "additionalProperties": true,
+        "description": "One analytics event as accepted by the ingestion API.\n\nUnknown top-level keys are allowed and merged into properties, so callers\nmay send flat payloads like {\"event\": \"purchase\", \"plan\": \"pro\"}. A plain\npydantic BaseModel rather than ninja's Schema: the Schema resolver extracts\nonly declared fields, which would silently drop the extras.",
+        "properties": {
+          "accept_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The visitor's Accept-Language header. With ip and user_agent, an event with no session_id and no email, phone or external_id lands on the anonymous contact the widget made for that browser, and a register or login event naming a person joins that browser's earlier visits to the person's contact",
+            "title": "Accept Language"
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Campaign this visit came from: utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, gbraid, wbraid, dclid, fbclid, msclkid, ttclid, li_fat_id, rdt_cid, epik, twclid, sccid, oppref, yclid, irclickid, ga, gcl_aw, gcl_gb, gcl_dc, fbp, fbc, ttp, uetmsclkid, rdt_uuid, scid. Overrides what would be parsed from url, so a later event still reports the campaign that brought the visitor in. Cookie names (_fbp, _ga, …) are accepted as-is",
+            "title": "Attribution"
+          },
+          "company_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Postal address, kept on the company record",
+            "title": "Company Address"
+          },
+          "company_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Two-letter country code, kept on the company record",
+            "title": "Company Country"
+          },
+          "company_external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The company's id in your own system; matched before name or domain, so renaming a company does not split it",
+            "title": "Company External Id"
+          },
+          "company_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The company this person belongs to, created and linked on ingest",
+            "title": "Company Name"
+          },
+          "company_vat_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "VAT number, kept on the company record",
+            "title": "Company Vat Code"
+          },
+          "company_website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company website; its domain is the match key, and what links their colleagues automatically. Defaults to the domain of a business email address",
+            "title": "Company Website"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Raw address, not hashed; trimmed and lowercased before matching",
+            "title": "Email"
+          },
+          "email_verified": {
+            "default": true,
+            "description": "False when the address is unproven, e.g. typed into a public form: it is stored as the contact's declared e-mail instead of the verified one. Honoured as true only from an integration token or the legacy signing secret; from any other token it is always false.",
+            "title": "Email Verified",
+            "type": "boolean"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The person's id in your own system",
+            "title": "External Id"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Name"
+          },
+          "ip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The visitor's IP address. Without it the event is attributed to your server's IP and its country",
+            "title": "Ip"
+          },
+          "is_business": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "True for a business, false for a private person; stored on the contact as its typed business flag and wins over the one derived from a company link. Also read from properties.is_business when it is a JSON boolean.",
+            "title": "Is Business"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          },
+          "note": {
+            "default": "",
+            "description": "One sentence on what happened, in the customer's own terms. Shown with the event on the contact timeline and matchable from a CRM rule as metadata__note",
+            "maxLength": 2000,
+            "title": "Note",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Raw number, not hashed",
+            "title": "Phone"
+          },
+          "phone_verified": {
+            "default": true,
+            "description": "False when the number is unproven, e.g. typed into a public form: it is stored as the contact's declared number instead of the verified one. Honoured as true only from an integration token or the legacy signing secret; from any other token it is always false.",
+            "title": "Phone Verified",
+            "type": "boolean"
+          },
+          "properties": {
+            "additionalProperties": true,
+            "title": "Properties",
+            "type": "object"
+          },
+          "referrer": {
+            "default": "",
+            "title": "Referrer",
+            "type": "string"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The visitor session widget.js issued on your pages, read from the first-party cookie zellwo_session_id:<client_id>. Verified against your embed key: a value from anywhere else is discarded, and an event carrying no other identifier is then dropped after its 204 (unless ip and user_agent find the browser). From an integration token, an event naming the person by external_id or a verified email also proves that widget session as them (chat shows their conversations and may run tools for them) until 8 hours pass without such an event; a logout event carrying session_id signs the session out.",
+            "title": "Session Id"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "bot",
+                  "system"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who observed the event: 'system' for something your software recorded (a conversation opened, a conversation solved), 'bot' for what an AI agent of yours concluded from a conversation (the value is 'bot' for compatibility). Honoured only for an MCP & API or OAuth token; on the widget signing secret it is ignored. Stored as an ordinary API event by default, and system events are excluded from activity counts and inactivity-anchored rules the same way Zellwo excludes its own",
+            "title": "Source"
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "maximum": 4102444800000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "JS-style milliseconds since epoch",
+            "title": "Timestamp"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "title": "Url",
+            "type": "string"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The visitor's User-Agent. Without it their browser, OS and device read as Unknown",
+            "title": "User Agent"
+          }
+        },
+        "required": [
+          "event"
+        ],
+        "title": "IngestEvent",
+        "type": "object"
+      },
+      "Input": {
+        "properties": {
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "Input",
+        "type": "object"
+      },
+      "ListContactIn": {
+        "additionalProperties": false,
+        "description": "The contact to add to a list, created when none matches.",
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/ContactRef"
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "title": "ListContactIn",
+        "type": "object"
+      },
+      "MessageIn": {
+        "additionalProperties": false,
+        "description": "A message to one contact, by email or SMS.",
+        "properties": {
+          "attachments": {
+            "default": [],
+            "description": "Files sent with an email; with SMS they are a 422.",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentIn"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "body": {
+            "maxLength": 20000,
+            "title": "Body",
+            "type": "string"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "enum": [
+                  "email",
+                  "sms"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Omitted: email when the contact has an address, else SMS when it is set up.",
+            "title": "Channel"
+          },
+          "contact": {
+            "$ref": "#/components/schemas/ContactRef"
+          },
+          "department_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The department a new conversation goes out from (its address, name and signature); a message added to an open conversation keeps that one's. Omitted: the sender's own department, else the workspace default.",
+            "title": "Department Id"
+          },
+          "external_reference": {
+            "default": "",
+            "description": "What the message is about in your system, e.g. order:KRZZ4Z.",
+            "maxLength": 100,
+            "title": "External Reference",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Resending the same key returns the first result and sends nothing.",
+            "title": "Idempotency Key"
+          },
+          "match": {
+            "default": "open",
+            "description": "open: with an external_reference, add to the contact's open conversation about it if there is one. new: always open a conversation.",
+            "enum": [
+              "open",
+              "new"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "subject": {
+            "default": "",
+            "description": "Required for an email that opens a conversation.",
+            "maxLength": 255,
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contact",
+          "body"
+        ],
+        "title": "MessageIn",
+        "type": "object"
+      },
+      "MessageOut": {
+        "description": "One message on a conversation: what was said, whether only your team sees it, how it travelled and who wrote it.",
+        "properties": {
+          "author": {
+            "description": "The author's email; an integration's name.",
+            "title": "Author",
+            "type": "string"
+          },
+          "author_type": {
+            "enum": [
+              "customer",
+              "staff",
+              "ai_agent",
+              "integration"
+            ],
+            "title": "Author Type",
+            "type": "string"
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "internal": {
+            "description": "True for a note only your team sees.",
+            "title": "Internal",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "content",
+          "internal",
+          "channel",
+          "author_type",
+          "author",
+          "created_at"
+        ],
+        "title": "MessageOut",
+        "type": "object"
+      },
+      "MessageSentOut": {
+        "description": "The conversation holding the message, whether it was opened now, and whether the message went out.",
+        "properties": {
+          "channel": {
+            "description": "email or sms: how the message goes out.",
+            "title": "Channel",
+            "type": "string"
+          },
+          "conversation_id": {
+            "format": "uuid",
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "created": {
+            "description": "True when this message opened the conversation.",
+            "title": "Created",
+            "type": "boolean"
+          },
+          "message_id": {
+            "format": "uuid",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why nothing went out when sent is false.",
+            "title": "Reason"
+          },
+          "sent": {
+            "description": "True when the message was sent or queued.",
+            "title": "Sent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "conversation_id",
+          "message_id",
+          "channel",
+          "created",
+          "sent",
+          "reason"
+        ],
+        "title": "MessageSentOut",
+        "type": "object"
+      },
+      "PagedConversationOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedConversationOut",
+        "type": "object"
+      },
+      "ProductOut": {
+        "description": "A product; `id` is Zellwo's own read-only id.",
+        "properties": {
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          },
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "availability_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Date"
+          },
+          "brand": {
+            "title": "Brand",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "condition": {
+            "title": "Condition",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "external_id": {
+            "title": "External Id",
+            "type": "string"
+          },
+          "group_key": {
+            "title": "Group Key",
+            "type": "string"
+          },
+          "gtin": {
+            "title": "Gtin",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "images": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "mpn": {
+            "title": "Mpn",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null = price on request",
+            "title": "Price"
+          },
+          "sale_price": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Price"
+          },
+          "sale_price_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Price Until"
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "stock_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Quantity"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "currency",
+          "sku",
+          "url",
+          "image_url",
+          "brand",
+          "group_key",
+          "availability",
+          "availability_date",
+          "stock_quantity",
+          "sale_price",
+          "sale_price_until",
+          "condition",
+          "gtin",
+          "mpn",
+          "category",
+          "images",
+          "attributes",
+          "is_active",
+          "external_id"
+        ],
+        "title": "ProductOut",
+        "type": "object"
+      },
+      "ProductUpsertIn": {
+        "additionalProperties": false,
+        "description": "A product to create or update by its sku; fields you leave out keep their value.",
+        "properties": {
+          "attributes": {
+            "additionalProperties": true,
+            "default": {},
+            "description": "Workspace product properties by key, validated against the definitions with target product; an unknown key or a bad value is a 422.",
+            "title": "Attributes",
+            "type": "object"
+          },
+          "availability": {
+            "default": "in_stock",
+            "description": "in_stock, out_of_stock, preorder or backorder.",
+            "title": "Availability",
+            "type": "string"
+          },
+          "availability_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Date"
+          },
+          "brand": {
+            "default": "",
+            "title": "Brand",
+            "type": "string"
+          },
+          "category": {
+            "default": "",
+            "description": "A path with \" > \", e.g. \"Tyres > Winter\".",
+            "title": "Category",
+            "type": "string"
+          },
+          "condition": {
+            "default": "new",
+            "description": "new, refurbished or used.",
+            "title": "Condition",
+            "type": "string"
+          },
+          "currency": {
+            "default": "EUR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "group_key": {
+            "default": "",
+            "description": "Variants of one product share it (Google's item_group_id).",
+            "title": "Group Key",
+            "type": "string"
+          },
+          "gtin": {
+            "default": "",
+            "title": "Gtin",
+            "type": "string"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "images": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "mpn": {
+            "default": "",
+            "title": "Mpn",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Omit or null for price on request",
+            "title": "Price"
+          },
+          "sale_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Price"
+          },
+          "sale_price_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Price Until"
+          },
+          "sku": {
+            "description": "The product's id in your shop.",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Sku",
+            "type": "string"
+          },
+          "stock_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Quantity"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required when the sku is new.",
+            "title": "Title"
+          },
+          "url": {
+            "default": "",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "title": "ProductUpsertIn",
+        "type": "object"
+      },
+      "RecordConversationIn": {
+        "additionalProperties": false,
+        "description": "Something a contact said or did in your system, recorded as a conversation.",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The category label instead of its id, e.g. \"Operations › Collection Problem › Cancel Order\".",
+            "title": "Category"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Preferred way to name the category: the id shown as \"ID: …\" in Settings › Routing. None of category_id and category: the conversation is unrouted and the routing agent picks one.",
+            "title": "Category Id"
+          },
+          "contact": {
+            "$ref": "#/components/schemas/ContactRef"
+          },
+          "external_reference": {
+            "default": "",
+            "description": "What the conversation is about in your system, e.g. KRZZ4Z; empty when the conversation is not about one thing.",
+            "maxLength": 100,
+            "title": "External Reference",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Resending the same key returns the first result and writes nothing.",
+            "title": "Idempotency Key"
+          },
+          "match": {
+            "default": "open",
+            "description": "open: add to the matching open conversation if there is one. new: always open a conversation.",
+            "enum": [
+              "open",
+              "new"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecordedMessageIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "New",
+                  "Open",
+                  "Pending",
+                  "On-Hold",
+                  "Solved",
+                  "Closed",
+                  "Spam"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "subject": {
+            "default": "",
+            "description": "Used when a conversation is opened.",
+            "maxLength": 255,
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "title": "RecordConversationIn",
+        "type": "object"
+      },
+      "RecordedConversationOut": {
+        "description": "The conversation the record landed on, whether it was opened now, and the message written.",
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/ConversationOut"
+          },
+          "created": {
+            "title": "Created",
+            "type": "boolean"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          }
+        },
+        "required": [
+          "conversation",
+          "created",
+          "message_id"
+        ],
+        "title": "RecordedConversationOut",
+        "type": "object"
+      },
+      "RecordedMessageIn": {
+        "additionalProperties": false,
+        "description": "What the contact said or did, or a note for your team.",
+        "properties": {
+          "attachments": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AttachmentIn"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "body": {
+            "maxLength": 20000,
+            "title": "Body",
+            "type": "string"
+          },
+          "channel": {
+            "default": "chat",
+            "description": "How the customer reached you, which is how replies go back to them.",
+            "enum": [
+              "email",
+              "chat",
+              "sms"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "internal": {
+            "default": false,
+            "description": "True: a note only staff see. False: the customer said this.",
+            "title": "Internal",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "RecordedMessageIn",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "ApiAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "IngestAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "The Basic API connects your own backend to your Zellwo workspace: send a message, keep contacts, companies and products in sync, record a conversation, log events.\n\n- Base URL: your workspace domain, e.g. `https://acme.zellwo.com/api/v1`. JSON in and out. Dates use ISO 8601. Event timestamps use milliseconds since the Unix epoch.\n- Contacts, companies and products are named by your own identifiers (a contact's `external_id`, `email` or `phone`, a company's `external_id` or website domain, a product's `sku`), never a Zellwo id. A conversation is named by the id Zellwo returns when you record it.\n- Request bodies reject unknown fields except on events, where extra fields become event properties. Events require active widget keys under Apps › Zellwo Widget.\n\n## Basic API or Advanced API\n\n- **Basic API** (this reference): building an integration from your own backend. Small, stable, in your own identifiers.\n- **Advanced API** (needs a sign-in to your workspace): setting up and running the workspace (channels, AI settings, prompts, campaigns, audiences, rules, analytics, billing). The Zellwo app and AI assistants over MCP run on it; it uses Zellwo's own ids and changes often.\n- **JavaScript widget** ([/docs/js/](/docs/js/)): tracking visitors and showing the chat on your website.\n\n## Authentication\n\nEvery call sends a Bearer token:\n\n```\nAuthorization: Bearer <token>\n```\n\n- Use an **integration token**: an admin creates one under Settings › API & MCP. It is your backend acting as itself, so what it writes appears under the integration's name, not a person's.\n- Its email and phone count as verified (below). A personal token works too, but what it sends is stored as declared only.\n- An integration token can also delete a contact and change who is in a list. A personal token needs admin level to delete a contact, and edit on both marketing and contacts to change a list.\n- Keep it on your server. Rotate by adding a second token before revoking the first.\n\n## Identifying a contact\n\n- Send what you have of `external_id` (your id for the person), `email` and `phone` (international format, e.g. `+37060000000`).\n- `external_id` is tried first, then `email`, then `phone`.\n- A write creates the contact when none matches. A read or a delete answers `404`.\n- An email or phone never matches a contact holding another `external_id`. Writing one that such a contact already has is a `409` naming that `external_id`.\n- A contact's `external_id` is set once and never replaced.\n\n## Verified and unverified identifiers\n\n- From an integration token, an email and phone count as verified: your server vouches that they belong to the person.\n- Send `email_verified: false` or `phone_verified: false` for a value someone only typed, such as a public form. It is stored as declared and never replaces a verified one.\n- An email or phone another contact already verified is stored as declared on this one.\n\n## Sending SMS\n\n- A text goes to the contact's verified number, else the declared one. A number that is not a mobile, or a country without a price, is a `422`.\n- One number can get only a limited number of texts an hour and a day. Texts to unverified numbers are also limited per hour for the whole workspace.\n- A text over a limit is held: the answer has `sent: false` and the `reason`, or the conversation shows it when the send was queued. Zellwo tries it again over the next minutes, so it may still go out. Do not send it again yourself.\n- If a public form triggers a text, protect the form (a captcha, a limit per visitor): each text costs money and the number is whatever the visitor typed.\n\n## Errors\n\nEvery refusal is `{\"detail\": \"...\", \"field\": \"...\"}`. `field` names the input that was wrong, when one was.\n\n- `401`: missing or unknown token.\n- `403`: the token may not do this: a read-only token, an area it has no access to, or a personal token below admin deleting a contact.\n- `404`: nothing matches the identifiers you sent.\n- `409`: a conflict, such as an email that belongs to a contact holding another `external_id`.\n- `422`: invalid input, an unknown field included.\n- `429`: rate limited. Wait and retry.\n\n## Retries and idempotency_key\n\n- Sending a message and recording a conversation take an `idempotency_key`; a reply on a conversation does not, so check the conversation before sending a reply again. Sent again with the same key, the call returns the first result and writes nothing.\n- Messages and conversations share one set of keys: use a key for one thing only, e.g. `lead:8841:merchant`.\n- A `PUT` is safe to repeat as it is. A `DELETE` sent again answers `404`.\n- Back off before retrying transient read failures. Avoid replaying an uncertain write without an idempotency key. A queue capacity refusal (503) happens before any event is queued. A `204` on an event was accepted: sending it again records it twice, apart from a purchase with the same `order_id`.\n\n## Pagination\n\nLists take `limit` and `offset` and return `{\"items\": [...], \"count\": n}`.\n\n## Rate limit\n\n600 requests per minute per IP; 10,000 for events. Over it, the answer is `429`.\n\n## Versioning\n\n- `/api/v1/` is stable. New operations and new optional fields arrive without notice; ignore response fields you do not know.\n- A breaking change comes as `/api/v2/`, and v1 keeps working.\n\n## Changelog\n\n### 1.1.1\n- The OpenAPI document describes error responses. Event timestamps, properties and setup are clarified.\n\n### 1.1.0\n- Default integration access now includes products, capped at the creator’s level.\n\n### 1.0.0\n- First version: contacts, companies, products, messages, conversations and events.\n- Named by your own identifiers, with strict input and one error shape.\n",
+    "title": "Zellwo Basic API",
+    "version": "1.1.1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/companies": {
+      "get": {
+        "description": "The company holding this external_id, else this website domain; send one of the two. A 404 when none matches.",
+        "operationId": "get_company",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "external_id",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "External Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "domain",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Domain",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Get a company",
+        "tags": [
+          "Companies"
+        ],
+        "x-zellwo-area": "companies"
+      },
+      "put": {
+        "description": "Updates the company holding this external_id (200), or creates it (201); empty fields leave stored values alone.\n`tags` replaces the whole list when sent. A website whose domain another company holds is a 409.",
+        "operationId": "upsert_company",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Create or update a company",
+        "tags": [
+          "Companies"
+        ],
+        "x-zellwo-area": "companies"
+      }
+    },
+    "/api/v1/contacts": {
+      "delete": {
+        "description": "Permanently deletes the contact with its conversations, messages and events; their company stays. Needs an integration token or admin level. An email or phone that more than one contact has is a 409: name the contact by `external_id`.",
+        "operationId": "delete_contact",
+        "parameters": [
+          {
+            "description": "The contact's id in your own system.",
+            "in": "query",
+            "name": "external_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The contact's id in your own system.",
+              "title": "External Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "email",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 254,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            }
+          },
+          {
+            "description": "International format, e.g. +37060000000.",
+            "in": "query",
+            "name": "phone",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "International format, e.g. +37060000000.",
+              "title": "Phone"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Delete a contact",
+        "tags": [
+          "Contacts"
+        ],
+        "x-zellwo-area": "contacts"
+      },
+      "get": {
+        "description": "The contact these identifiers name; a 404 when none matches.",
+        "operationId": "get_contact",
+        "parameters": [
+          {
+            "description": "The contact's id in your own system.",
+            "in": "query",
+            "name": "external_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The contact's id in your own system.",
+              "title": "External Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "email",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 254,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            }
+          },
+          {
+            "description": "International format, e.g. +37060000000.",
+            "in": "query",
+            "name": "phone",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "International format, e.g. +37060000000.",
+              "title": "Phone"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Get a contact",
+        "tags": [
+          "Contacts"
+        ],
+        "x-zellwo-area": "contacts"
+      },
+      "put": {
+        "description": "Finds the contact by external_id, then email, then phone, and creates it when none matches: 201 created, 200 updated.\nAn email or phone that belongs to a contact holding another external_id is a 409, and nothing is written.\nOnly an integration token's email_verified and phone_verified count; any other token's identifiers are stored as declared.",
+        "operationId": "upsert_contact",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Create or update a contact",
+        "tags": [
+          "Contacts"
+        ],
+        "x-zellwo-area": "contacts"
+      }
+    },
+    "/api/v1/contacts/lists/{list_id}": {
+      "delete": {
+        "description": "Takes the contact out of the list; the contact itself stays. A 404 when no contact matches.",
+        "operationId": "remove_contact_from_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "List Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The contact's id in your own system.",
+            "in": "query",
+            "name": "external_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The contact's id in your own system.",
+              "title": "External Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "email",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 254,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            }
+          },
+          {
+            "description": "International format, e.g. +37060000000.",
+            "in": "query",
+            "name": "phone",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "International format, e.g. +37060000000.",
+              "title": "Phone"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactRemovedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Remove a contact from a list",
+        "tags": [
+          "Contacts"
+        ]
+      },
+      "post": {
+        "description": "Adds the contact to the list, creating the contact when none matches; one already in it stays once.",
+        "operationId": "add_contact_to_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "List Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListContactIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactAddedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Add a contact to a list",
+        "tags": [
+          "Contacts"
+        ]
+      }
+    },
+    "/api/v1/conversations": {
+      "get": {
+        "description": "The conversations of the contact named by `external_id`, `email` or `phone`, newest activity first; without `status` every one but Spam. An unknown contact has none.",
+        "operationId": "list_conversations",
+        "parameters": [
+          {
+            "description": "The contact's id in your own system.",
+            "in": "query",
+            "name": "external_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The contact's id in your own system.",
+              "title": "External Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "email",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 254,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            }
+          },
+          {
+            "description": "International format, e.g. +37060000000.",
+            "in": "query",
+            "name": "phone",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "International format, e.g. +37060000000.",
+              "title": "Phone"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "New",
+                    "Open",
+                    "Pending",
+                    "On-Hold",
+                    "Solved",
+                    "Closed",
+                    "Spam"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedConversationOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "List a contact's conversations",
+        "tags": [
+          "Conversations"
+        ],
+        "x-zellwo-area": "tickets"
+      },
+      "post": {
+        "description": "Records something a contact said or did in your system (a form, an order problem) as a conversation; the contact is found by `external_id`, `email` or `phone`, or created. Nothing is sent to the contact except the category's automatic first reply or the AI agent's answer.\n`match: open` adds to the contact's open conversation with the same `external_reference` and category; the same `idempotency_key` again returns the first result and writes nothing, and with another `external_reference` it is a 409. An unknown category or a file the workspace refuses is a 422, and nothing is written.",
+        "operationId": "record_conversation",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordConversationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordedConversationOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Record a conversation from your system",
+        "tags": [
+          "Conversations"
+        ],
+        "x-zellwo-area": "tickets"
+      }
+    },
+    "/api/v1/conversations/{conversation_id}": {
+      "get": {
+        "description": "The conversation and its last 50 messages, notes for your team included. An unknown conversation is a 404.",
+        "operationId": "get_conversation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Get a conversation with its messages",
+        "tags": [
+          "Conversations"
+        ],
+        "x-zellwo-area": "tickets"
+      }
+    },
+    "/api/v1/conversations/{conversation_id}/messages": {
+      "post": {
+        "description": "A reply in your name on the contact's own channel, or by `channel` (`email` or `sms`); the conversation moves to Pending. `internal: true` leaves a note the contact never sees.\nA contact without an address or number for the channel, a workspace without it, or files on a reply that leaves by SMS, is a 422; a conversation merged into another is a 409. When `sent` is false, `reason` says why.",
+        "operationId": "reply_to_conversation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationReplyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationReplyOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Reply on a conversation, or leave a note",
+        "tags": [
+          "Conversations"
+        ],
+        "x-zellwo-area": "tickets"
+      }
+    },
+    "/api/v1/conversations/{conversation_id}/status": {
+      "post": {
+        "description": "Sets the status and notes the change on the conversation; Solved records a `ticket_solved` event that CRM rules can react to. An unknown conversation is a 404.",
+        "operationId": "set_conversation_status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationStatusIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Change a conversation's status",
+        "tags": [
+          "Conversations"
+        ],
+        "x-zellwo-area": "tickets"
+      }
+    },
+    "/api/v1/events": {
+      "post": {
+        "description": "Records one event for the contact your external_id, email or phone names. Fields you add become the event's properties.",
+        "operationId": "log_event",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "IngestAuth": []
+          }
+        ],
+        "summary": "Log an event",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/api/v1/events/batch": {
+      "post": {
+        "description": "Records several events in one call; if one is invalid, none is queued. Fields you add become each event's properties.",
+        "operationId": "log_events",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/IngestEvent"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "title": "Events",
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "IngestAuth": []
+          }
+        ],
+        "summary": "Log up to 100 events",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
+    "/api/v1/messages": {
+      "post": {
+        "description": "Sends your message to the contact named by `external_id`, `email` or `phone` (created when none matches), in a new conversation or, with `external_reference` and `match: open`, on their open conversation about it. `channel` defaults to email when the contact has an address, else SMS.\nSMS to a contact without a mobile number in a country SMS reaches, an SMS with attachments, an email without a subject, an unknown department or a refused file is a 422; a workspace without SMS, or a message nothing can pay for, is a 409. Every refusal leaves nothing behind.\nThe same `idempotency_key` again returns the first result with 200 and sends nothing; with another `external_reference` it is a 409.",
+        "operationId": "send_message",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageSentOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageSentOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Send an email or SMS to a contact",
+        "tags": [
+          "Messages"
+        ],
+        "x-zellwo-area": "tickets"
+      }
+    },
+    "/api/v1/products": {
+      "delete": {
+        "description": "Deletes the product with this sku. A product a catalogue feed syncs is a 409: remove it from the feed instead.",
+        "operationId": "delete_product",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "sku",
+            "required": true,
+            "schema": {
+              "title": "Sku",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Delete a product",
+        "tags": [
+          "Products"
+        ],
+        "x-zellwo-area": "products"
+      },
+      "get": {
+        "description": "The product with this sku, the one kept by hand first when a catalogue feed holds it too; 404 when none does.",
+        "operationId": "get_product",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "sku",
+            "required": true,
+            "schema": {
+              "title": "Sku",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Get a product",
+        "tags": [
+          "Products"
+        ],
+        "x-zellwo-area": "products"
+      },
+      "put": {
+        "description": "Creates the product with this sku (201) or updates the fields you send (200). A bad `attributes` value is a 422 and nothing is saved; a sku that a catalogue feed syncs is a 409.",
+        "operationId": "upsert_product",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductUpsertIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "ApiAuth": []
+          }
+        ],
+        "summary": "Create or update a product",
+        "tags": [
+          "Products"
+        ],
+        "x-zellwo-area": "products"
+      }
+    }
+  },
+  "servers": []
+}

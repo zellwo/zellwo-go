@@ -1,0 +1,20 @@
+{
+  "add_contact_to_list": "contacts.add_to_list",
+  "delete_contact": "contacts.delete",
+  "delete_product": "products.delete",
+  "get_company": "companies.get",
+  "get_contact": "contacts.get",
+  "get_conversation": "conversations.get",
+  "get_product": "products.get",
+  "list_conversations": "conversations.list",
+  "log_event": "events.log",
+  "log_events": "events.log_batch",
+  "record_conversation": "conversations.record",
+  "remove_contact_from_list": "contacts.remove_from_list",
+  "reply_to_conversation": "conversations.reply",
+  "send_message": "messages.send",
+  "set_conversation_status": "conversations.set_status",
+  "upsert_company": "companies.upsert",
+  "upsert_contact": "contacts.upsert",
+  "upsert_product": "products.upsert"
+}

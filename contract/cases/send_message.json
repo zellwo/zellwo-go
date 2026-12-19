@@ -1,0 +1,35 @@
+{
+  "operationId": "send_message",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/messages",
+    "query": {},
+    "body": {
+      "contact": {
+        "external_id": "shop-42"
+      },
+      "channel": "email",
+      "subject": "Order received",
+      "body": "We received order 93.",
+      "external_reference": "order:93",
+      "idempotency_key": "order:93:receipt"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "conversation_id": "3924d3ab-1111-4000-ab12-000000000001",
+        "message_id": "3924d3ab-1111-4000-ab12-000000000002",
+        "created": true,
+        "sent": true,
+        "channel": "email",
+        "reason": null
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

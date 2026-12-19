@@ -1,0 +1,32 @@
+{
+  "operationId": "send_message",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/messages",
+    "query": {},
+    "body": {
+      "contact": {
+        "external_id": "shop-42"
+      },
+      "channel": "sms",
+      "body": "Ready"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "conversation_id": "3924d3ab-1111-4000-ab12-000000000001",
+        "message_id": "3924d3ab-1111-4000-ab12-000000000002",
+        "created": true,
+        "sent": false,
+        "channel": "sms",
+        "reason": "Held"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}
