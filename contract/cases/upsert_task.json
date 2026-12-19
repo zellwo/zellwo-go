@@ -1,0 +1,33 @@
+{
+  "operationId": "upsert_task",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/tasks",
+    "query": {},
+    "body": {
+      "title": "Call Alex",
+      "contact": {
+        "external_id": "shop-42"
+      },
+      "due_at": "2027-01-20T14:30:00Z"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "id": "16af2b01-11ab-4000-ab12-000000000003",
+        "title": "Call Alex",
+        "description": "",
+        "status": "open",
+        "due_at": "2027-01-20T14:30:00Z",
+        "completed_at": null,
+        "assignee": null
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

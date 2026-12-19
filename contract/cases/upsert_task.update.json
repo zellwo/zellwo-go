@@ -1,0 +1,31 @@
+{
+  "operationId": "upsert_task",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/tasks",
+    "query": {},
+    "body": {
+      "status": "done",
+      "due_at": null,
+      "id": "16af2b01-11ab-4000-ab12-000000000003"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": "16af2b01-11ab-4000-ab12-000000000003",
+        "title": "Call Alex",
+        "description": "",
+        "status": "done",
+        "due_at": null,
+        "completed_at": "2027-01-20T14:30:00Z",
+        "assignee": null
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

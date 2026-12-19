@@ -19,6 +19,7 @@ func (fn roundTripFunc) RoundTrip(request *http.Request) (*http.Response, error)
 
 type contractFixture struct {
 	OperationID string
+	Binding     string
 	Request     struct {
 		Method, Path string
 		Query        map[string]string

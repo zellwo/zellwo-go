@@ -1,0 +1,34 @@
+{
+  "operationId": "get_article",
+  "binding": "search_articles",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/articles",
+    "query": {
+      "q": "Courier",
+      "language": "en",
+      "limit": "10"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "items": [
+          {
+            "language": "en",
+            "title": "Shipping",
+            "content": "Courier delivery",
+            "external_id": "article-1",
+            "slug": "shipping"
+          }
+        ]
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

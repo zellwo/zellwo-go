@@ -1,0 +1,23 @@
+{
+  "operationId": "send_campaign",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/campaigns",
+    "query": {},
+    "body": {
+      "name": "Spring"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 409,
+      "body": {
+        "detail": "The campaign status does not allow this action"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

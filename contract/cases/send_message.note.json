@@ -1,0 +1,31 @@
+{
+  "operationId": "send_message",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/messages",
+    "query": {},
+    "body": {
+      "conversation_id": "3363",
+      "internal": true,
+      "body": "Form received"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "conversation_id": "3924d3ab-1111-4000-ab12-000000000001",
+        "message_id": "3924d3ab-1111-4000-ab12-000000000002",
+        "created": false,
+        "sent": false,
+        "channel": "chat",
+        "reason": "Internal notes are never emailed",
+        "number": 3363
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "operationId": "delete_task",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/tasks",
+    "query": {
+      "id": "16af2b01-11ab-4000-ab12-000000000003"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

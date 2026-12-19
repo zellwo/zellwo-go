@@ -60,6 +60,37 @@ func syncCatalogue(ctx context.Context, client *zellwo.Client) error {
 	return err
 }
 
+func recordForm(ctx context.Context, client *zellwo.Client) error {
+	record, err := client.Conversations.Record(ctx, zellwo.RecordConversationIn{
+		Contact:           zellwo.ContactRef{ExternalID: zellwo.Value("shop-42")},
+		ExternalReference: zellwo.Ptr("ORDER-123"),
+		Subject:           zellwo.Ptr("Change collection date"),
+		InternalNote:      zellwo.Value("Current booking is Thursday."),
+		Message:           zellwo.Value(zellwo.RecordedMessageIn{Body: "Please collect on Friday."}),
+		IdempotencyKey:    zellwo.Value("form-981"),
+	})
+	if err != nil {
+		return err
+	}
+	fmt.Println("Form recorded on conversation", record.Conversation.Number)
+	return nil
+}
+
+func saveArticle(ctx context.Context, client *zellwo.Client) error {
+	article, err := client.Articles.Upsert(ctx, zellwo.ArticleIn{
+		ExternalID: "collection",
+		Title:      zellwo.Ptr("Change a collection"),
+		Content:    zellwo.Ptr("Choose a new date in My Orders."),
+		Language:   zellwo.Ptr("en"),
+		Published:  zellwo.Bool(false),
+	})
+	if err != nil {
+		return err
+	}
+	fmt.Println("Draft languages", article.AvailableLanguages)
+	return nil
+}
+
 func conversations(ctx context.Context, client *zellwo.Client, contact zellwo.ContactRef) error {
 	sent, err := client.Messages.Send(ctx, zellwo.MessageIn{
 		Contact: contact, Body: "Your order is ready.", Subject: zellwo.Ptr("Order ready"),
@@ -123,6 +154,8 @@ func run() error {
 		{"POST", "/api/v1/conversations", `{"conversation":{"id":"16af2b01-11ab-4000-ab12-000000000001"},"created":true}`, 200},
 		{"POST", "/api/v1/conversations/16af2b01-11ab-4000-ab12-000000000001/messages", `{"sent":false}`, 200},
 		{"GET", "/api/v1/conversations", `{"count":1,"items":[{"id":"16af2b01-11ab-4000-ab12-000000000001"}]}`, 200},
+		{"POST", "/api/v1/conversations", `{"conversation":{"number":3363},"created":true,"note_id":"16af2b01-11ab-4000-ab12-000000000003"}`, 200},
+		{"PUT", "/api/v1/articles", `{"external_id":"collection","published":false,"available_languages":["en"]}`, 201},
 		{"DELETE", "/api/v1/products", `{"detail":"This SKU is managed by a feed"}`, 409},
 		{"POST", "/api/v1/messages", `{"detail":"Invalid email","field":"contact.email"}`, 422},
 	}
@@ -139,6 +172,12 @@ func run() error {
 		return err
 	}
 	if err := conversations(ctx, client, zellwo.ContactRef{ExternalID: zellwo.Value(id)}); err != nil {
+		return err
+	}
+	if err := recordForm(ctx, client); err != nil {
+		return err
+	}
+	if err := saveArticle(ctx, client); err != nil {
 		return err
 	}
 	return handleFailures(ctx, client)

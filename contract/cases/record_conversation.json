@@ -13,7 +13,8 @@
       "message": {
         "body": "Size check"
       },
-      "idempotency_key": "order:93:size"
+      "idempotency_key": "order:93:size",
+      "internal_note": "Customer submitted a size check in My Orders."
     }
   },
   "pathParams": {},
@@ -36,10 +37,13 @@
           "updated_at": "2026-12-19T10:00:00Z",
           "solved_at": null,
           "external_reference": "order:93",
-          "status": "Open"
+          "status": "Open",
+          "priority": 1,
+          "assignee": null
         },
         "created": true,
-        "message_id": "3924d3ab-1111-4000-ab12-000000000002"
+        "message_id": "3924d3ab-1111-4000-ab12-000000000002",
+        "note_id": "3924d3ab-1111-4000-ab12-000000000003"
       }
     }
   ],

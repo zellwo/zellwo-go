@@ -1,0 +1,37 @@
+{
+  "operationId": "get_product",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/products",
+    "query": {
+      "q": "Box",
+      "limit": "10",
+      "offset": "0"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "16af2b01-11ab-4000-ab12-000000000001",
+            "sku": "BOX-1",
+            "title": "Box",
+            "price": "49.90",
+            "currency": "EUR",
+            "url": "https://shop.example.com/box",
+            "image_url": null,
+            "availability": "in_stock"
+          }
+        ],
+        "count": 1
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  },
+  "binding": "search_products"
+}

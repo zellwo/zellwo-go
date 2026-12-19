@@ -1,0 +1,35 @@
+{
+  "operationId": "get_contact",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/contacts",
+    "query": {
+      "q": "Mara",
+      "limit": "10",
+      "offset": "0"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "16af2b01-11ab-4000-ab12-000000000001",
+            "external_id": "shop-42",
+            "email": "mara@example.com",
+            "phone": null,
+            "first_name": "Mara",
+            "last_name": null
+          }
+        ],
+        "count": 1
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  },
+  "binding": "search_contacts"
+}

@@ -1,0 +1,21 @@
+{
+  "operationId": "get_campaign",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaigns",
+    "query": {}
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 403,
+      "body": {
+        "detail": "Needs the marketing area"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  },
+  "binding": "list_campaigns"
+}

@@ -1,0 +1,19 @@
+{
+  "operationId": "delete_company",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/companies",
+    "query": {
+      "domain": "shop.example.com"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

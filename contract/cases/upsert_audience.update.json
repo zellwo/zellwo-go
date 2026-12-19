@@ -1,0 +1,26 @@
+{
+  "operationId": "upsert_audience",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/audiences",
+    "query": {},
+    "body": {
+      "name": "VIPs",
+      "rename_to": "Active VIPs"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": "16af2b01-11ab-4000-ab12-000000000001",
+        "name": "Active VIPs",
+        "type": "list"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "operationId": "delete_article",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/articles",
+    "query": {
+      "external_id": "article-1"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

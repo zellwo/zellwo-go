@@ -4,26 +4,103 @@ package zellwo
 
 import "encoding/json"
 
-// AttachmentIn represents the AttachmentIn API schema.
+type ArticleIn struct {
+	Category   *string `json:"category,omitempty"`
+	Content    *string `json:"content,omitempty"`
+	ExternalID string  `json:"external_id"`
+	Language   *string `json:"language,omitempty"`
+	Published  *bool   `json:"published,omitempty"`
+	Title      *string `json:"title,omitempty"`
+}
+
+type ArticleOut struct {
+	AvailableLanguages []string `json:"available_languages"`
+	Category           string   `json:"category"`
+	Content            string   `json:"content"`
+	ExternalID         string   `json:"external_id"`
+	Language           string   `json:"language"`
+	Published          bool     `json:"published"`
+	Slug               string   `json:"slug"`
+	Title              string   `json:"title"`
+}
+
+type ArticleSearchOut struct {
+	Content    string `json:"content"`
+	ExternalID string `json:"external_id"`
+	Language   string `json:"language"`
+	Slug       string `json:"slug"`
+	Title      string `json:"title"`
+}
+
 type AttachmentIn struct {
 	Base64      string  `json:"base64"`
 	ContentType *string `json:"content_type,omitempty"`
 	Name        string  `json:"name"`
 }
 
-// CompanyIn represents the CompanyIn API schema.
+type AudienceIn struct {
+	Name     string            `json:"name"`
+	RenameTo *Nullable[string] `json:"rename_to,omitempty"`
+}
+
+func (value *AudienceIn) UnmarshalJSON(data []byte) error {
+	type wire AudienceIn
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["rename_to"]) == "null" {
+		decoded.RenameTo = Null[string]()
+	}
+	*value = AudienceIn(decoded)
+	return nil
+}
+
+type AudienceOut struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+type CampaignDetailOut struct {
+	Audience  *string `json:"audience"`
+	Body      *string `json:"body"`
+	Converted int64   `json:"converted"`
+	ID        string  `json:"id"`
+	Name      string  `json:"name"`
+	Replied   int64   `json:"replied"`
+	SendAt    *string `json:"send_at"`
+	Sent      int64   `json:"sent"`
+	Status    string  `json:"status"`
+	Subject   *string `json:"subject"`
+}
+
+type CampaignOut struct {
+	Converted int64  `json:"converted"`
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	Replied   int64  `json:"replied"`
+	Sent      int64  `json:"sent"`
+	Status    string `json:"status"`
+}
+
 type CompanyIn struct {
-	Address     *string             `json:"address,omitempty"`
-	CompanyCode *string             `json:"company_code,omitempty"`
-	Country     *string             `json:"country,omitempty"`
-	Email       *string             `json:"email,omitempty"`
-	ExternalID  string              `json:"external_id"`
-	Industry    *string             `json:"industry,omitempty"`
-	Name        string              `json:"name"`
-	Phone       *string             `json:"phone,omitempty"`
-	Tags        *Nullable[[]string] `json:"tags,omitempty"`
-	VATCode     *string             `json:"vat_code,omitempty"`
-	Website     *string             `json:"website,omitempty"`
+	Address     *string                   `json:"address,omitempty"`
+	CompanyCode *string                   `json:"company_code,omitempty"`
+	Country     *string                   `json:"country,omitempty"`
+	Email       *string                   `json:"email,omitempty"`
+	ExternalID  string                    `json:"external_id"`
+	Industry    *string                   `json:"industry,omitempty"`
+	Name        string                    `json:"name"`
+	Phone       *string                   `json:"phone,omitempty"`
+	Properties  *Nullable[map[string]any] `json:"properties,omitempty"`
+	Tags        *Nullable[[]string]       `json:"tags,omitempty"`
+	VATCode     *string                   `json:"vat_code,omitempty"`
+	Website     *string                   `json:"website,omitempty"`
 }
 
 func (value *CompanyIn) UnmarshalJSON(data []byte) error {
@@ -36,6 +113,9 @@ func (value *CompanyIn) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
 	}
+	if string(fields["properties"]) == "null" {
+		decoded.Properties = Null[map[string]any]()
+	}
 	if string(fields["tags"]) == "null" {
 		decoded.Tags = Null[[]string]()
 	}
@@ -43,38 +123,70 @@ func (value *CompanyIn) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// CompanyOut represents the CompanyOut API schema.
 type CompanyOut struct {
-	Address     string         `json:"address"`
-	CompanyCode string         `json:"company_code"`
-	Country     string         `json:"country"`
-	CreatedAt   string         `json:"created_at"`
-	Domain      string         `json:"domain"`
-	Email       string         `json:"email"`
-	ExternalID  *string        `json:"external_id"`
-	ID          string         `json:"id"`
-	Industry    string         `json:"industry"`
-	Name        string         `json:"name"`
-	Phone       string         `json:"phone"`
-	Properties  map[string]any `json:"properties"`
-	Tags        []string       `json:"tags"`
-	VATCode     string         `json:"vat_code"`
-	Website     string         `json:"website"`
+	Address     string                          `json:"address"`
+	CompanyCode string                          `json:"company_code"`
+	Contacts    *Nullable[[]ContactSearchOut]   `json:"contacts,omitempty"`
+	Country     string                          `json:"country"`
+	CreatedAt   string                          `json:"created_at"`
+	Domain      string                          `json:"domain"`
+	Email       string                          `json:"email"`
+	ExternalID  *string                         `json:"external_id"`
+	ID          string                          `json:"id"`
+	Industry    string                          `json:"industry"`
+	Name        string                          `json:"name"`
+	Phone       string                          `json:"phone"`
+	Properties  map[string]any                  `json:"properties"`
+	Tags        []string                        `json:"tags"`
+	Timeline    *Nullable[[]ProfileTimelineOut] `json:"timeline,omitempty"`
+	VATCode     string                          `json:"vat_code"`
+	Website     string                          `json:"website"`
 }
 
-// ContactAddedOut represents the ContactAddedOut API schema.
+func (value *CompanyOut) UnmarshalJSON(data []byte) error {
+	type wire CompanyOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["contacts"]) == "null" {
+		decoded.Contacts = Null[[]ContactSearchOut]()
+	}
+	if string(fields["timeline"]) == "null" {
+		decoded.Timeline = Null[[]ProfileTimelineOut]()
+	}
+	*value = CompanyOut(decoded)
+	return nil
+}
+
+type CompanySearchOut struct {
+	Domain     string  `json:"domain"`
+	ExternalID *string `json:"external_id"`
+	ID         string  `json:"id"`
+	Name       string  `json:"name"`
+	Website    string  `json:"website"`
+}
+
 type ContactAddedOut struct {
 	Added       bool  `json:"added"`
 	MemberCount int64 `json:"member_count"`
 }
 
-// ContactCompanyOut represents the ContactCompanyOut API schema.
+type ContactCompanyIn struct {
+	ExternalID string  `json:"external_id"`
+	Name       *string `json:"name,omitempty"`
+	Website    *string `json:"website,omitempty"`
+}
+
 type ContactCompanyOut struct {
 	ExternalID *string `json:"external_id"`
 	Name       string  `json:"name"`
 }
 
-// ContactIdentifiers represents the ContactIdentifiers API schema.
 type ContactIdentifiers struct {
 	Email      *Nullable[string] `json:"email,omitempty"`
 	ExternalID *Nullable[string] `json:"external_id,omitempty"`
@@ -104,19 +216,22 @@ func (value *ContactIdentifiers) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// ContactInput represents the ContactInput API schema.
 type ContactInput struct {
-	CompanyExternalID *Nullable[string]         `json:"company_external_id,omitempty"`
-	CompanyName       *string                   `json:"company_name,omitempty"`
-	Email             *Nullable[string]         `json:"email,omitempty"`
-	EmailVerified     *bool                     `json:"email_verified,omitempty"`
-	ExternalID        *Nullable[string]         `json:"external_id,omitempty"`
-	FirstName         *string                   `json:"first_name,omitempty"`
-	LastName          *string                   `json:"last_name,omitempty"`
-	MarketingOptOut   *Nullable[bool]           `json:"marketing_opt_out,omitempty"`
-	Phone             *Nullable[string]         `json:"phone,omitempty"`
-	PhoneVerified     *bool                     `json:"phone_verified,omitempty"`
-	Properties        *Nullable[map[string]any] `json:"properties,omitempty"`
+	AddToLists        *Nullable[[]string]         `json:"add_to_lists,omitempty"`
+	Company           *Nullable[ContactCompanyIn] `json:"company,omitempty"`
+	CompanyExternalID *Nullable[string]           `json:"company_external_id,omitempty"`
+	CompanyName       *string                     `json:"company_name,omitempty"`
+	CrmStatus         *Nullable[string]           `json:"crm_status,omitempty"`
+	Email             *Nullable[string]           `json:"email,omitempty"`
+	EmailVerified     *bool                       `json:"email_verified,omitempty"`
+	ExternalID        *Nullable[string]           `json:"external_id,omitempty"`
+	FirstName         *string                     `json:"first_name,omitempty"`
+	LastName          *string                     `json:"last_name,omitempty"`
+	MarketingOptOut   *Nullable[bool]             `json:"marketing_opt_out,omitempty"`
+	Phone             *Nullable[string]           `json:"phone,omitempty"`
+	PhoneVerified     *bool                       `json:"phone_verified,omitempty"`
+	Properties        *Nullable[map[string]any]   `json:"properties,omitempty"`
+	RemoveFromLists   *Nullable[[]string]         `json:"remove_from_lists,omitempty"`
 }
 
 func (value *ContactInput) UnmarshalJSON(data []byte) error {
@@ -129,8 +244,17 @@ func (value *ContactInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
 	}
+	if string(fields["add_to_lists"]) == "null" {
+		decoded.AddToLists = Null[[]string]()
+	}
+	if string(fields["company"]) == "null" {
+		decoded.Company = Null[ContactCompanyIn]()
+	}
 	if string(fields["company_external_id"]) == "null" {
 		decoded.CompanyExternalID = Null[string]()
+	}
+	if string(fields["crm_status"]) == "null" {
+		decoded.CrmStatus = Null[string]()
 	}
 	if string(fields["email"]) == "null" {
 		decoded.Email = Null[string]()
@@ -147,37 +271,64 @@ func (value *ContactInput) UnmarshalJSON(data []byte) error {
 	if string(fields["properties"]) == "null" {
 		decoded.Properties = Null[map[string]any]()
 	}
+	if string(fields["remove_from_lists"]) == "null" {
+		decoded.RemoveFromLists = Null[[]string]()
+	}
 	*value = ContactInput(decoded)
 	return nil
 }
 
-// ContactOut represents the ContactOut API schema.
 type ContactOut struct {
-	Blocked           bool               `json:"blocked"`
-	Company           *ContactCompanyOut `json:"company"`
-	ConversationCount int64              `json:"conversation_count"`
-	CreatedAt         string             `json:"created_at"`
-	CrmStage          *string            `json:"crm_stage"`
-	CrmStatus         *string            `json:"crm_status"`
-	Email             *string            `json:"email"`
-	EmailVerified     bool               `json:"email_verified"`
-	EventCount        int64              `json:"event_count"`
-	ExternalID        *string            `json:"external_id"`
-	FirstName         *string            `json:"first_name"`
-	ID                string             `json:"id"`
-	InitialProperties map[string]any     `json:"initial_properties"`
-	IsBusiness        *bool              `json:"is_business"`
-	IsOnline          bool               `json:"is_online"`
-	LastName          *string            `json:"last_name"`
-	MarketingOptOut   bool               `json:"marketing_opt_out"`
-	MarketingOptOutAt *string            `json:"marketing_opt_out_at"`
-	Phone             *string            `json:"phone"`
-	PhoneVerified     bool               `json:"phone_verified"`
-	Profile           string             `json:"profile"`
-	Properties        map[string]any     `json:"properties"`
+	Blocked           bool                            `json:"blocked"`
+	Company           *ContactCompanyOut              `json:"company"`
+	ConversationCount int64                           `json:"conversation_count"`
+	Conversations     *Nullable[[]ConversationOut]    `json:"conversations,omitempty"`
+	CreatedAt         string                          `json:"created_at"`
+	CrmStage          *string                         `json:"crm_stage"`
+	CrmStatus         *string                         `json:"crm_status"`
+	Email             *string                         `json:"email"`
+	EmailVerified     bool                            `json:"email_verified"`
+	EventCount        int64                           `json:"event_count"`
+	ExternalID        *string                         `json:"external_id"`
+	FirstName         *string                         `json:"first_name"`
+	ID                string                          `json:"id"`
+	InitialProperties map[string]any                  `json:"initial_properties"`
+	IsBusiness        *bool                           `json:"is_business"`
+	IsOnline          bool                            `json:"is_online"`
+	LastName          *string                         `json:"last_name"`
+	MarketingOptOut   bool                            `json:"marketing_opt_out"`
+	MarketingOptOutAt *string                         `json:"marketing_opt_out_at"`
+	Orders            *Nullable[[]EventOut]           `json:"orders,omitempty"`
+	Phone             *string                         `json:"phone"`
+	PhoneVerified     bool                            `json:"phone_verified"`
+	Profile           string                          `json:"profile"`
+	Properties        map[string]any                  `json:"properties"`
+	Timeline          *Nullable[[]ProfileTimelineOut] `json:"timeline,omitempty"`
 }
 
-// ContactRef represents the ContactRef API schema.
+func (value *ContactOut) UnmarshalJSON(data []byte) error {
+	type wire ContactOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["conversations"]) == "null" {
+		decoded.Conversations = Null[[]ConversationOut]()
+	}
+	if string(fields["orders"]) == "null" {
+		decoded.Orders = Null[[]EventOut]()
+	}
+	if string(fields["timeline"]) == "null" {
+		decoded.Timeline = Null[[]ProfileTimelineOut]()
+	}
+	*value = ContactOut(decoded)
+	return nil
+}
+
 type ContactRef struct {
 	Email         *Nullable[string] `json:"email,omitempty"`
 	EmailVerified *bool             `json:"email_verified,omitempty"`
@@ -211,13 +362,20 @@ func (value *ContactRef) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// ContactRemovedOut represents the ContactRemovedOut API schema.
 type ContactRemovedOut struct {
 	MemberCount int64 `json:"member_count"`
 	Removed     bool  `json:"removed"`
 }
 
-// ContactSummary represents the ContactSummary API schema.
+type ContactSearchOut struct {
+	Email      *string `json:"email"`
+	ExternalID *string `json:"external_id"`
+	FirstName  *string `json:"first_name"`
+	ID         string  `json:"id"`
+	LastName   *string `json:"last_name"`
+	Phone      *string `json:"phone"`
+}
+
 type ContactSummary struct {
 	Email      *string `json:"email"`
 	ExternalID *string `json:"external_id"`
@@ -225,36 +383,77 @@ type ContactSummary struct {
 	Phone      *string `json:"phone"`
 }
 
-// ConversationDetailOut represents the ConversationDetailOut API schema.
 type ConversationDetailOut struct {
-	Category          *string         `json:"category"`
-	Contact           *ContactSummary `json:"contact"`
-	CreatedAt         string          `json:"created_at"`
-	ExternalReference string          `json:"external_reference"`
-	ID                string          `json:"id"`
-	Messages          []MessageOut    `json:"messages"`
-	Number            int64           `json:"number"`
-	SolvedAt          *string         `json:"solved_at"`
-	Status            *string         `json:"status"`
-	Subject           *string         `json:"subject"`
-	UpdatedAt         string          `json:"updated_at"`
+	Assignee          *Nullable[string] `json:"assignee,omitempty"`
+	Category          *string           `json:"category"`
+	Contact           *ContactSummary   `json:"contact"`
+	CreatedAt         string            `json:"created_at"`
+	ExternalReference string            `json:"external_reference"`
+	ID                string            `json:"id"`
+	Messages          []MessageOut      `json:"messages"`
+	Number            int64             `json:"number"`
+	Priority          *Nullable[int64]  `json:"priority,omitempty"`
+	SolvedAt          *string           `json:"solved_at"`
+	Status            *string           `json:"status"`
+	Subject           *string           `json:"subject"`
+	UpdatedAt         string            `json:"updated_at"`
 }
 
-// ConversationOut represents the ConversationOut API schema.
+func (value *ConversationDetailOut) UnmarshalJSON(data []byte) error {
+	type wire ConversationDetailOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["assignee"]) == "null" {
+		decoded.Assignee = Null[string]()
+	}
+	if string(fields["priority"]) == "null" {
+		decoded.Priority = Null[int64]()
+	}
+	*value = ConversationDetailOut(decoded)
+	return nil
+}
+
 type ConversationOut struct {
-	Category          *string         `json:"category"`
-	Contact           *ContactSummary `json:"contact"`
-	CreatedAt         string          `json:"created_at"`
-	ExternalReference string          `json:"external_reference"`
-	ID                string          `json:"id"`
-	Number            int64           `json:"number"`
-	SolvedAt          *string         `json:"solved_at"`
-	Status            *string         `json:"status"`
-	Subject           *string         `json:"subject"`
-	UpdatedAt         string          `json:"updated_at"`
+	Assignee          *Nullable[string] `json:"assignee,omitempty"`
+	Category          *string           `json:"category"`
+	Contact           *ContactSummary   `json:"contact"`
+	CreatedAt         string            `json:"created_at"`
+	ExternalReference string            `json:"external_reference"`
+	ID                string            `json:"id"`
+	Number            int64             `json:"number"`
+	Priority          *Nullable[int64]  `json:"priority,omitempty"`
+	SolvedAt          *string           `json:"solved_at"`
+	Status            *string           `json:"status"`
+	Subject           *string           `json:"subject"`
+	UpdatedAt         string            `json:"updated_at"`
 }
 
-// ConversationReplyIn represents the ConversationReplyIn API schema.
+func (value *ConversationOut) UnmarshalJSON(data []byte) error {
+	type wire ConversationOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["assignee"]) == "null" {
+		decoded.Assignee = Null[string]()
+	}
+	if string(fields["priority"]) == "null" {
+		decoded.Priority = Null[int64]()
+	}
+	*value = ConversationOut(decoded)
+	return nil
+}
+
 type ConversationReplyIn struct {
 	Attachments *[]AttachmentIn   `json:"attachments,omitempty"`
 	Channel     *Nullable[string] `json:"channel,omitempty"`
@@ -279,7 +478,6 @@ func (value *ConversationReplyIn) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// ConversationReplyOut represents the ConversationReplyOut API schema.
 type ConversationReplyOut struct {
 	Channel *string    `json:"channel"`
 	Message MessageOut `json:"message"`
@@ -288,12 +486,40 @@ type ConversationReplyOut struct {
 	Status  *string    `json:"status"`
 }
 
-// ConversationStatusIn represents the ConversationStatusIn API schema.
 type ConversationStatusIn struct {
 	Status string `json:"status"`
 }
 
-// ErrorOut represents the ErrorOut API schema.
+type ConversationUpdateIn struct {
+	Assignee       *Nullable[string] `json:"assignee,omitempty"`
+	ConversationID string            `json:"conversation_id"`
+	Priority       *Nullable[int64]  `json:"priority,omitempty"`
+	Status         *Nullable[string] `json:"status,omitempty"`
+}
+
+func (value *ConversationUpdateIn) UnmarshalJSON(data []byte) error {
+	type wire ConversationUpdateIn
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["assignee"]) == "null" {
+		decoded.Assignee = Null[string]()
+	}
+	if string(fields["priority"]) == "null" {
+		decoded.Priority = Null[int64]()
+	}
+	if string(fields["status"]) == "null" {
+		decoded.Status = Null[string]()
+	}
+	*value = ConversationUpdateIn(decoded)
+	return nil
+}
+
 type ErrorOut struct {
 	Detail string            `json:"detail"`
 	Field  *Nullable[string] `json:"field,omitempty"`
@@ -316,7 +542,13 @@ func (value *ErrorOut) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// Event represents the Event API schema.
+type EventOut struct {
+	CreatedAt  string         `json:"created_at"`
+	EventType  string         `json:"event_type"`
+	ID         string         `json:"id"`
+	Properties map[string]any `json:"properties"`
+}
+
 type Event struct {
 	AcceptLanguage    *Nullable[string]         `json:"accept_language,omitempty"`
 	Attribution       *Nullable[map[string]any] `json:"attribution,omitempty"`
@@ -428,22 +660,33 @@ func (value *Event) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// ListContactIn represents the ListContactIn API schema.
 type ListContactIn struct {
 	Contact ContactRef `json:"contact"`
 }
 
-// MessageIn represents the MessageIn API schema.
 type MessageIn struct {
 	Attachments       *[]AttachmentIn   `json:"attachments,omitempty"`
 	Body              string            `json:"body"`
 	Channel           *Nullable[string] `json:"channel,omitempty"`
 	Contact           ContactRef        `json:"contact"`
+	ConversationID    *Nullable[string] `json:"conversation_id,omitempty"`
 	DepartmentID      *Nullable[int64]  `json:"department_id,omitempty"`
 	ExternalReference *string           `json:"external_reference,omitempty"`
 	IdempotencyKey    *Nullable[string] `json:"idempotency_key,omitempty"`
+	Internal          *bool             `json:"internal,omitempty"`
 	Match             *string           `json:"match,omitempty"`
 	Subject           *string           `json:"subject,omitempty"`
+}
+
+func (value MessageIn) MarshalJSON() ([]byte, error) {
+	type wire MessageIn
+	if value.ConversationID != nil && value.Contact == (ContactRef{}) {
+		return json.Marshal(struct {
+			wire
+			Contact *ContactRef `json:"contact,omitempty"`
+		}{wire: wire(value)})
+	}
+	return json.Marshal(wire(value))
 }
 
 func (value *MessageIn) UnmarshalJSON(data []byte) error {
@@ -459,6 +702,9 @@ func (value *MessageIn) UnmarshalJSON(data []byte) error {
 	if string(fields["channel"]) == "null" {
 		decoded.Channel = Null[string]()
 	}
+	if string(fields["conversation_id"]) == "null" {
+		decoded.ConversationID = Null[string]()
+	}
 	if string(fields["department_id"]) == "null" {
 		decoded.DepartmentID = Null[int64]()
 	}
@@ -469,7 +715,6 @@ func (value *MessageIn) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MessageOut represents the MessageOut API schema.
 type MessageOut struct {
 	Author     string `json:"author"`
 	AuthorType string `json:"author_type"`
@@ -480,23 +725,111 @@ type MessageOut struct {
 	Internal   bool   `json:"internal"`
 }
 
-// MessageSentOut represents the MessageSentOut API schema.
 type MessageSentOut struct {
-	Channel        string  `json:"channel"`
-	ConversationID string  `json:"conversation_id"`
-	Created        bool    `json:"created"`
-	MessageID      string  `json:"message_id"`
-	Reason         *string `json:"reason"`
-	Sent           bool    `json:"sent"`
+	Channel        string           `json:"channel"`
+	ConversationID string           `json:"conversation_id"`
+	Created        bool             `json:"created"`
+	MessageID      string           `json:"message_id"`
+	Number         *Nullable[int64] `json:"number,omitempty"`
+	Reason         *string          `json:"reason"`
+	Sent           bool             `json:"sent"`
 }
 
-// PagedConversationOut represents the PagedConversationOut API schema.
+func (value *MessageSentOut) UnmarshalJSON(data []byte) error {
+	type wire MessageSentOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["number"]) == "null" {
+		decoded.Number = Null[int64]()
+	}
+	*value = MessageSentOut(decoded)
+	return nil
+}
+
+type NewsletterIn struct {
+	Audience *string `json:"audience,omitempty"`
+	Body     *string `json:"body,omitempty"`
+	Name     string  `json:"name"`
+	Paused   *bool   `json:"paused,omitempty"`
+	Subject  *string `json:"subject,omitempty"`
+}
+
+type NewsletterSendIn struct {
+	Audience *string           `json:"audience,omitempty"`
+	Body     *string           `json:"body,omitempty"`
+	Name     string            `json:"name"`
+	SendAt   *Nullable[string] `json:"send_at,omitempty"`
+	Subject  *string           `json:"subject,omitempty"`
+}
+
+func (value *NewsletterSendIn) UnmarshalJSON(data []byte) error {
+	type wire NewsletterSendIn
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["send_at"]) == "null" {
+		decoded.SendAt = Null[string]()
+	}
+	*value = NewsletterSendIn(decoded)
+	return nil
+}
+
+type PagedArticleSearchOut struct {
+	Count int64              `json:"count"`
+	Items []ArticleSearchOut `json:"items"`
+}
+
+type PagedAudienceOut struct {
+	Count int64         `json:"count"`
+	Items []AudienceOut `json:"items"`
+}
+
+type PagedCampaignOut struct {
+	Count int64         `json:"count"`
+	Items []CampaignOut `json:"items"`
+}
+
+type PagedCompanySearchOut struct {
+	Count int64              `json:"count"`
+	Items []CompanySearchOut `json:"items"`
+}
+
+type PagedContactSearchOut struct {
+	Count int64              `json:"count"`
+	Items []ContactSearchOut `json:"items"`
+}
+
 type PagedConversationOut struct {
 	Count int64             `json:"count"`
 	Items []ConversationOut `json:"items"`
 }
 
-// ProductOut represents the ProductOut API schema.
+type PagedEventOut struct {
+	Count int64      `json:"count"`
+	Items []EventOut `json:"items"`
+}
+
+type PagedProductSearchOut struct {
+	Count int64              `json:"count"`
+	Items []ProductSearchOut `json:"items"`
+}
+
+type PagedTaskOut struct {
+	Count int64     `json:"count"`
+	Items []TaskOut `json:"items"`
+}
+
 type ProductOut struct {
 	Attributes       map[string]any    `json:"attributes"`
 	Availability     string            `json:"availability"`
@@ -540,7 +873,17 @@ func (value *ProductOut) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// ProductUpsertIn represents the ProductUpsertIn API schema.
+type ProductSearchOut struct {
+	Availability string  `json:"availability"`
+	Currency     string  `json:"currency"`
+	ID           string  `json:"id"`
+	ImageURL     *string `json:"image_url"`
+	Price        *string `json:"price"`
+	SKU          *string `json:"sku"`
+	Title        string  `json:"title"`
+	URL          string  `json:"url"`
+}
+
 type ProductUpsertIn struct {
 	Attributes       *map[string]any    `json:"attributes,omitempty"`
 	Availability     *string            `json:"availability,omitempty"`
@@ -600,15 +943,24 @@ func (value *ProductUpsertIn) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// RecordConversationIn represents the RecordConversationIn API schema.
+type ProfileTimelineOut struct {
+	CreatedAt string  `json:"created_at"`
+	Detail    *string `json:"detail"`
+	Title     string  `json:"title"`
+	Type      string  `json:"type"`
+}
+
 type RecordConversationIn struct {
+	Assignee          *Nullable[string]            `json:"assignee,omitempty"`
 	Category          *Nullable[string]            `json:"category,omitempty"`
 	CategoryID        *Nullable[int64]             `json:"category_id,omitempty"`
 	Contact           ContactRef                   `json:"contact"`
 	ExternalReference *string                      `json:"external_reference,omitempty"`
 	IdempotencyKey    *Nullable[string]            `json:"idempotency_key,omitempty"`
+	InternalNote      *Nullable[string]            `json:"internal_note,omitempty"`
 	Match             *string                      `json:"match,omitempty"`
 	Message           *Nullable[RecordedMessageIn] `json:"message,omitempty"`
+	Priority          *Nullable[int64]             `json:"priority,omitempty"`
 	Status            *Nullable[string]            `json:"status,omitempty"`
 	Subject           *string                      `json:"subject,omitempty"`
 }
@@ -623,6 +975,9 @@ func (value *RecordConversationIn) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
 	}
+	if string(fields["assignee"]) == "null" {
+		decoded.Assignee = Null[string]()
+	}
 	if string(fields["category"]) == "null" {
 		decoded.Category = Null[string]()
 	}
@@ -632,8 +987,14 @@ func (value *RecordConversationIn) UnmarshalJSON(data []byte) error {
 	if string(fields["idempotency_key"]) == "null" {
 		decoded.IdempotencyKey = Null[string]()
 	}
+	if string(fields["internal_note"]) == "null" {
+		decoded.InternalNote = Null[string]()
+	}
 	if string(fields["message"]) == "null" {
 		decoded.Message = Null[RecordedMessageIn]()
+	}
+	if string(fields["priority"]) == "null" {
+		decoded.Priority = Null[int64]()
 	}
 	if string(fields["status"]) == "null" {
 		decoded.Status = Null[string]()
@@ -642,17 +1003,108 @@ func (value *RecordConversationIn) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// RecordedConversationOut represents the RecordedConversationOut API schema.
 type RecordedConversationOut struct {
-	Conversation ConversationOut `json:"conversation"`
-	Created      bool            `json:"created"`
-	MessageID    *string         `json:"message_id"`
+	Conversation ConversationOut   `json:"conversation"`
+	Created      bool              `json:"created"`
+	MessageID    *string           `json:"message_id"`
+	NoteID       *Nullable[string] `json:"note_id,omitempty"`
 }
 
-// RecordedMessageIn represents the RecordedMessageIn API schema.
+func (value *RecordedConversationOut) UnmarshalJSON(data []byte) error {
+	type wire RecordedConversationOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["note_id"]) == "null" {
+		decoded.NoteID = Null[string]()
+	}
+	*value = RecordedConversationOut(decoded)
+	return nil
+}
+
 type RecordedMessageIn struct {
 	Attachments *[]AttachmentIn `json:"attachments,omitempty"`
 	Body        string          `json:"body"`
 	Channel     *string         `json:"channel,omitempty"`
 	Internal    *bool           `json:"internal,omitempty"`
+}
+
+type TaskContact struct {
+	Email      *Nullable[string] `json:"email,omitempty"`
+	ExternalID *Nullable[string] `json:"external_id,omitempty"`
+	Phone      *Nullable[string] `json:"phone,omitempty"`
+}
+
+func (value *TaskContact) UnmarshalJSON(data []byte) error {
+	type wire TaskContact
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["email"]) == "null" {
+		decoded.Email = Null[string]()
+	}
+	if string(fields["external_id"]) == "null" {
+		decoded.ExternalID = Null[string]()
+	}
+	if string(fields["phone"]) == "null" {
+		decoded.Phone = Null[string]()
+	}
+	*value = TaskContact(decoded)
+	return nil
+}
+
+type TaskIn struct {
+	Assignee    *Nullable[string]      `json:"assignee,omitempty"`
+	Contact     *Nullable[TaskContact] `json:"contact,omitempty"`
+	Description *string                `json:"description,omitempty"`
+	DueAt       *Nullable[string]      `json:"due_at,omitempty"`
+	ID          *Nullable[string]      `json:"id,omitempty"`
+	Status      *string                `json:"status,omitempty"`
+	Title       *string                `json:"title,omitempty"`
+}
+
+func (value *TaskIn) UnmarshalJSON(data []byte) error {
+	type wire TaskIn
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["assignee"]) == "null" {
+		decoded.Assignee = Null[string]()
+	}
+	if string(fields["contact"]) == "null" {
+		decoded.Contact = Null[TaskContact]()
+	}
+	if string(fields["due_at"]) == "null" {
+		decoded.DueAt = Null[string]()
+	}
+	if string(fields["id"]) == "null" {
+		decoded.ID = Null[string]()
+	}
+	*value = TaskIn(decoded)
+	return nil
+}
+
+type TaskOut struct {
+	Assignee    *string `json:"assignee"`
+	CompletedAt *string `json:"completed_at"`
+	Description string  `json:"description"`
+	DueAt       *string `json:"due_at"`
+	ID          string  `json:"id"`
+	Status      string  `json:"status"`
+	Title       string  `json:"title"`
 }

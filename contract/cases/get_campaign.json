@@ -1,0 +1,31 @@
+{
+  "operationId": "get_campaign",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/campaigns",
+    "query": {
+      "name": "Spring"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "name": "Spring",
+        "subject": "Spring news",
+        "body": "A new season",
+        "id": "16af2b01-11ab-4000-ab12-000000000002",
+        "status": "draft",
+        "sent": 0,
+        "replied": 0,
+        "converted": 0,
+        "audience": "VIPs",
+        "send_at": null
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "operationId": "upsert_audience",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/audiences",
+    "query": {},
+    "body": {
+      "name": "VIPs"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "id": "16af2b01-11ab-4000-ab12-000000000001",
+        "name": "VIPs",
+        "type": "list"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

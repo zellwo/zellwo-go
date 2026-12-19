@@ -8,28 +8,225 @@ import (
 	"net/url"
 )
 
-// CompaniesResource provides companies operations.
+type ArticlesResource struct{ client *Client }
+
+type AudiencesResource struct{ client *Client }
+
+type CampaignsResource struct{ client *Client }
+
 type CompaniesResource struct{ client *Client }
 
-// ContactsResource provides contacts operations.
 type ContactsResource struct{ client *Client }
 
-// ConversationsResource provides conversations operations.
 type ConversationsResource struct{ client *Client }
 
-// EventsResource provides events operations.
 type EventsResource struct{ client *Client }
 
-// MessagesResource provides messages operations.
 type MessagesResource struct{ client *Client }
 
-// ProductsResource provides products operations.
 type ProductsResource struct{ client *Client }
 
-// CompaniesGetQuery holds the documented query parameters.
+type TasksResource struct{ client *Client }
+
+type ArticlesDeleteQuery struct {
+	ExternalID string `json:"external_id"`
+}
+
+func (query ArticlesDeleteQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("external_id", fmt.Sprint(query.ExternalID))
+	return values
+}
+func (resource ArticlesResource) Delete(ctx context.Context, query ArticlesDeleteQuery) error {
+	return resource.client.request(ctx, "DELETE", "/api/v1/articles", query.values(), nil, nil, 204)
+}
+
+type ArticlesGetQuery struct {
+	ExternalID string  `json:"external_id"`
+	Language   *string `json:"language"`
+}
+
+func (query ArticlesGetQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("external_id", fmt.Sprint(query.ExternalID))
+	if query.Language != nil {
+		values.Set("language", fmt.Sprint(*query.Language))
+	}
+	return values
+}
+func (resource ArticlesResource) Get(ctx context.Context, query ArticlesGetQuery) (ArticleOut, error) {
+	var result ArticleOut
+	err := resource.client.request(ctx, "GET", "/api/v1/articles", query.values(), nil, &result, 200)
+	return result, err
+}
+
+type ArticlesSearchQuery struct {
+	Limit    *int64  `json:"limit"`
+	Offset   *int64  `json:"offset"`
+	Q        string  `json:"q"`
+	Language *string `json:"language"`
+}
+
+func (query ArticlesSearchQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	values.Set("q", fmt.Sprint(query.Q))
+	if query.Language != nil {
+		values.Set("language", fmt.Sprint(*query.Language))
+	}
+	return values
+}
+func (resource ArticlesResource) Search(ctx context.Context, query ArticlesSearchQuery) (PagedArticleSearchOut, error) {
+	var result PagedArticleSearchOut
+	err := resource.client.request(ctx, "GET", "/api/v1/articles", query.values(), nil, &result, 200)
+	return result, err
+}
+
+func (resource ArticlesResource) Upsert(ctx context.Context, input ArticleIn) (ArticleOut, error) {
+	var result ArticleOut
+	err := resource.client.request(ctx, "PUT", "/api/v1/articles", nil, input, &result, 200, 201)
+	return result, err
+}
+
+type AudiencesDeleteQuery struct {
+	Name string `json:"name"`
+}
+
+func (query AudiencesDeleteQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("name", fmt.Sprint(query.Name))
+	return values
+}
+func (resource AudiencesResource) Delete(ctx context.Context, query AudiencesDeleteQuery) error {
+	return resource.client.request(ctx, "DELETE", "/api/v1/audiences", query.values(), nil, nil, 204)
+}
+
+type AudiencesGetQuery struct {
+	Name string `json:"name"`
+}
+
+func (query AudiencesGetQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("name", fmt.Sprint(query.Name))
+	return values
+}
+func (resource AudiencesResource) Get(ctx context.Context, query AudiencesGetQuery) (AudienceOut, error) {
+	var result AudienceOut
+	err := resource.client.request(ctx, "GET", "/api/v1/audiences", query.values(), nil, &result, 200)
+	return result, err
+}
+
+type AudiencesListQuery struct {
+	Limit  *int64  `json:"limit"`
+	Offset *int64  `json:"offset"`
+	Type   *string `json:"type"`
+}
+
+func (query AudiencesListQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	if query.Type != nil {
+		values.Set("type", fmt.Sprint(*query.Type))
+	}
+	return values
+}
+func (resource AudiencesResource) List(ctx context.Context, query AudiencesListQuery) (PagedAudienceOut, error) {
+	var result PagedAudienceOut
+	err := resource.client.request(ctx, "GET", "/api/v1/audiences", query.values(), nil, &result, 200)
+	return result, err
+}
+
+func (resource AudiencesResource) Upsert(ctx context.Context, input AudienceIn) (AudienceOut, error) {
+	var result AudienceOut
+	err := resource.client.request(ctx, "PUT", "/api/v1/audiences", nil, input, &result, 200, 201)
+	return result, err
+}
+
+type CampaignsGetQuery struct {
+	Name string `json:"name"`
+}
+
+func (query CampaignsGetQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("name", fmt.Sprint(query.Name))
+	return values
+}
+func (resource CampaignsResource) Get(ctx context.Context, query CampaignsGetQuery) (CampaignDetailOut, error) {
+	var result CampaignDetailOut
+	err := resource.client.request(ctx, "GET", "/api/v1/campaigns", query.values(), nil, &result, 200)
+	return result, err
+}
+
+type CampaignsListQuery struct {
+	Limit  *int64  `json:"limit"`
+	Offset *int64  `json:"offset"`
+	Status *string `json:"status"`
+}
+
+func (query CampaignsListQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	if query.Status != nil {
+		values.Set("status", fmt.Sprint(*query.Status))
+	}
+	return values
+}
+func (resource CampaignsResource) List(ctx context.Context, query CampaignsListQuery) (PagedCampaignOut, error) {
+	var result PagedCampaignOut
+	err := resource.client.request(ctx, "GET", "/api/v1/campaigns", query.values(), nil, &result, 200)
+	return result, err
+}
+
+func (resource CampaignsResource) Send(ctx context.Context, input NewsletterSendIn) (CampaignDetailOut, error) {
+	var result CampaignDetailOut
+	err := resource.client.request(ctx, "POST", "/api/v1/campaigns", nil, input, &result, 200)
+	return result, err
+}
+
+func (resource CampaignsResource) Upsert(ctx context.Context, input NewsletterIn) (CampaignDetailOut, error) {
+	var result CampaignDetailOut
+	err := resource.client.request(ctx, "PUT", "/api/v1/campaigns", nil, input, &result, 200, 201)
+	return result, err
+}
+
+type CompaniesDeleteQuery struct {
+	ExternalID *string `json:"external_id"`
+	Domain     *string `json:"domain"`
+}
+
+func (query CompaniesDeleteQuery) values() url.Values {
+	values := make(url.Values)
+	if query.ExternalID != nil {
+		values.Set("external_id", fmt.Sprint(*query.ExternalID))
+	}
+	if query.Domain != nil {
+		values.Set("domain", fmt.Sprint(*query.Domain))
+	}
+	return values
+}
+func (resource CompaniesResource) Delete(ctx context.Context, query CompaniesDeleteQuery) error {
+	return resource.client.request(ctx, "DELETE", "/api/v1/companies", query.values(), nil, nil, 204)
+}
+
 type CompaniesGetQuery struct {
 	ExternalID *string `json:"external_id"`
 	Domain     *string `json:"domain"`
+	Include    *string `json:"include"`
 }
 
 func (query CompaniesGetQuery) values() url.Values {
@@ -40,24 +237,46 @@ func (query CompaniesGetQuery) values() url.Values {
 	if query.Domain != nil {
 		values.Set("domain", fmt.Sprint(*query.Domain))
 	}
+	if query.Include != nil {
+		values.Set("include", fmt.Sprint(*query.Include))
+	}
 	return values
 }
-
-// Get calls the get_company API operation.
 func (resource CompaniesResource) Get(ctx context.Context, query CompaniesGetQuery) (CompanyOut, error) {
 	var result CompanyOut
 	err := resource.client.request(ctx, "GET", "/api/v1/companies", query.values(), nil, &result, 200)
 	return result, err
 }
 
-// Upsert calls the upsert_company API operation.
+type CompaniesSearchQuery struct {
+	Limit  *int64 `json:"limit"`
+	Offset *int64 `json:"offset"`
+	Q      string `json:"q"`
+}
+
+func (query CompaniesSearchQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	values.Set("q", fmt.Sprint(query.Q))
+	return values
+}
+func (resource CompaniesResource) Search(ctx context.Context, query CompaniesSearchQuery) (PagedCompanySearchOut, error) {
+	var result PagedCompanySearchOut
+	err := resource.client.request(ctx, "GET", "/api/v1/companies", query.values(), nil, &result, 200)
+	return result, err
+}
+
 func (resource CompaniesResource) Upsert(ctx context.Context, input CompanyIn) (CompanyOut, error) {
 	var result CompanyOut
 	err := resource.client.request(ctx, "PUT", "/api/v1/companies", nil, input, &result, 200, 201)
 	return result, err
 }
 
-// ContactsDeleteQuery holds the documented query parameters.
 type ContactsDeleteQuery struct {
 	ExternalID *string `json:"external_id"`
 	Email      *string `json:"email"`
@@ -77,17 +296,15 @@ func (query ContactsDeleteQuery) values() url.Values {
 	}
 	return values
 }
-
-// Delete calls the delete_contact API operation.
 func (resource ContactsResource) Delete(ctx context.Context, query ContactsDeleteQuery) error {
 	return resource.client.request(ctx, "DELETE", "/api/v1/contacts", query.values(), nil, nil, 204)
 }
 
-// ContactsGetQuery holds the documented query parameters.
 type ContactsGetQuery struct {
 	ExternalID *string `json:"external_id"`
 	Email      *string `json:"email"`
 	Phone      *string `json:"phone"`
+	Include    *string `json:"include"`
 }
 
 func (query ContactsGetQuery) values() url.Values {
@@ -101,24 +318,56 @@ func (query ContactsGetQuery) values() url.Values {
 	if query.Phone != nil {
 		values.Set("phone", fmt.Sprint(*query.Phone))
 	}
+	if query.Include != nil {
+		values.Set("include", fmt.Sprint(*query.Include))
+	}
 	return values
 }
-
-// Get calls the get_contact API operation.
 func (resource ContactsResource) Get(ctx context.Context, query ContactsGetQuery) (ContactOut, error) {
 	var result ContactOut
 	err := resource.client.request(ctx, "GET", "/api/v1/contacts", query.values(), nil, &result, 200)
 	return result, err
 }
 
-// Upsert calls the upsert_contact API operation.
+type ContactsSearchQuery struct {
+	Limit   *int64  `json:"limit"`
+	Offset  *int64  `json:"offset"`
+	Q       *string `json:"q"`
+	Company *string `json:"company"`
+	List    *string `json:"list"`
+}
+
+func (query ContactsSearchQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	if query.Q != nil {
+		values.Set("q", fmt.Sprint(*query.Q))
+	}
+	if query.Company != nil {
+		values.Set("company", fmt.Sprint(*query.Company))
+	}
+	if query.List != nil {
+		values.Set("list", fmt.Sprint(*query.List))
+	}
+	return values
+}
+func (resource ContactsResource) Search(ctx context.Context, query ContactsSearchQuery) (PagedContactSearchOut, error) {
+	var result PagedContactSearchOut
+	err := resource.client.request(ctx, "GET", "/api/v1/contacts", query.values(), nil, &result, 200)
+	return result, err
+}
+
 func (resource ContactsResource) Upsert(ctx context.Context, input ContactInput) (ContactOut, error) {
 	var result ContactOut
 	err := resource.client.request(ctx, "PUT", "/api/v1/contacts", nil, input, &result, 200, 201)
 	return result, err
 }
 
-// ContactsRemoveFromListQuery holds the documented query parameters.
 type ContactsRemoveFromListQuery struct {
 	ExternalID *string `json:"external_id"`
 	Email      *string `json:"email"`
@@ -138,33 +387,40 @@ func (query ContactsRemoveFromListQuery) values() url.Values {
 	}
 	return values
 }
-
-// RemoveFromList calls the remove_contact_from_list API operation.
 func (resource ContactsResource) RemoveFromList(ctx context.Context, pathListID string, query ContactsRemoveFromListQuery) (ContactRemovedOut, error) {
 	var result ContactRemovedOut
 	err := resource.client.request(ctx, "DELETE", "/api/v1/contacts/lists/"+url.PathEscape(pathListID), query.values(), nil, &result, 200)
 	return result, err
 }
 
-// AddToList calls the add_contact_to_list API operation.
 func (resource ContactsResource) AddToList(ctx context.Context, pathListID string, input ListContactIn) (ContactAddedOut, error) {
 	var result ContactAddedOut
 	err := resource.client.request(ctx, "POST", "/api/v1/contacts/lists/"+url.PathEscape(pathListID), nil, input, &result, 200)
 	return result, err
 }
 
-// ConversationsListQuery holds the documented query parameters.
 type ConversationsListQuery struct {
-	ExternalID *string `json:"external_id"`
-	Email      *string `json:"email"`
-	Phone      *string `json:"phone"`
-	Status     *string `json:"status"`
-	Limit      *int64  `json:"limit"`
-	Offset     *int64  `json:"offset"`
+	Limit             *int64  `json:"limit"`
+	Offset            *int64  `json:"offset"`
+	Q                 *string `json:"q"`
+	ExternalID        *string `json:"external_id"`
+	Email             *string `json:"email"`
+	Phone             *string `json:"phone"`
+	Status            *string `json:"status"`
+	ExternalReference *string `json:"external_reference"`
 }
 
 func (query ConversationsListQuery) values() url.Values {
 	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	if query.Q != nil {
+		values.Set("q", fmt.Sprint(*query.Q))
+	}
 	if query.ExternalID != nil {
 		values.Set("external_id", fmt.Sprint(*query.ExternalID))
 	}
@@ -177,6 +433,78 @@ func (query ConversationsListQuery) values() url.Values {
 	if query.Status != nil {
 		values.Set("status", fmt.Sprint(*query.Status))
 	}
+	if query.ExternalReference != nil {
+		values.Set("external_reference", fmt.Sprint(*query.ExternalReference))
+	}
+	return values
+}
+func (resource ConversationsResource) List(ctx context.Context, query ConversationsListQuery) (PagedConversationOut, error) {
+	var result PagedConversationOut
+	err := resource.client.request(ctx, "GET", "/api/v1/conversations", query.values(), nil, &result, 200)
+	return result, err
+}
+
+func (resource ConversationsResource) Record(ctx context.Context, input RecordConversationIn) (RecordedConversationOut, error) {
+	var result RecordedConversationOut
+	err := resource.client.request(ctx, "POST", "/api/v1/conversations", nil, input, &result, 200)
+	return result, err
+}
+
+func (resource ConversationsResource) Update(ctx context.Context, input ConversationUpdateIn) (ConversationOut, error) {
+	var result ConversationOut
+	err := resource.client.request(ctx, "PUT", "/api/v1/conversations", nil, input, &result, 200)
+	return result, err
+}
+
+func (resource ConversationsResource) Get(ctx context.Context, pathConversationID string) (ConversationDetailOut, error) {
+	var result ConversationDetailOut
+	err := resource.client.request(ctx, "GET", "/api/v1/conversations/"+url.PathEscape(pathConversationID), nil, nil, &result, 200)
+	return result, err
+}
+
+func (resource ConversationsResource) Reply(ctx context.Context, pathConversationID string, input ConversationReplyIn) (ConversationReplyOut, error) {
+	var result ConversationReplyOut
+	err := resource.client.request(ctx, "POST", "/api/v1/conversations/"+url.PathEscape(pathConversationID)+"/messages", nil, input, &result, 200)
+	return result, err
+}
+
+func (resource ConversationsResource) SetStatus(ctx context.Context, pathConversationID string, input ConversationStatusIn) (ConversationOut, error) {
+	var result ConversationOut
+	err := resource.client.request(ctx, "POST", "/api/v1/conversations/"+url.PathEscape(pathConversationID)+"/status", nil, input, &result, 200)
+	return result, err
+}
+
+type EventsListQuery struct {
+	ExternalID *string `json:"external_id"`
+	Email      *string `json:"email"`
+	Phone      *string `json:"phone"`
+	EventType  *string `json:"event_type"`
+	Since      *string `json:"since"`
+	Until      *string `json:"until"`
+	Limit      *int64  `json:"limit"`
+	Offset     *int64  `json:"offset"`
+}
+
+func (query EventsListQuery) values() url.Values {
+	values := make(url.Values)
+	if query.ExternalID != nil {
+		values.Set("external_id", fmt.Sprint(*query.ExternalID))
+	}
+	if query.Email != nil {
+		values.Set("email", fmt.Sprint(*query.Email))
+	}
+	if query.Phone != nil {
+		values.Set("phone", fmt.Sprint(*query.Phone))
+	}
+	if query.EventType != nil {
+		values.Set("event_type", fmt.Sprint(*query.EventType))
+	}
+	if query.Since != nil {
+		values.Set("since", fmt.Sprint(*query.Since))
+	}
+	if query.Until != nil {
+		values.Set("until", fmt.Sprint(*query.Until))
+	}
 	if query.Limit != nil {
 		values.Set("limit", fmt.Sprint(*query.Limit))
 	}
@@ -185,48 +513,16 @@ func (query ConversationsListQuery) values() url.Values {
 	}
 	return values
 }
-
-// List calls the list_conversations API operation.
-func (resource ConversationsResource) List(ctx context.Context, query ConversationsListQuery) (PagedConversationOut, error) {
-	var result PagedConversationOut
-	err := resource.client.request(ctx, "GET", "/api/v1/conversations", query.values(), nil, &result, 200)
+func (resource EventsResource) List(ctx context.Context, query EventsListQuery) (PagedEventOut, error) {
+	var result PagedEventOut
+	err := resource.client.request(ctx, "GET", "/api/v1/events", query.values(), nil, &result, 200)
 	return result, err
 }
 
-// Record calls the record_conversation API operation.
-func (resource ConversationsResource) Record(ctx context.Context, input RecordConversationIn) (RecordedConversationOut, error) {
-	var result RecordedConversationOut
-	err := resource.client.request(ctx, "POST", "/api/v1/conversations", nil, input, &result, 200)
-	return result, err
-}
-
-// Get calls the get_conversation API operation.
-func (resource ConversationsResource) Get(ctx context.Context, pathConversationID string) (ConversationDetailOut, error) {
-	var result ConversationDetailOut
-	err := resource.client.request(ctx, "GET", "/api/v1/conversations/"+url.PathEscape(pathConversationID), nil, nil, &result, 200)
-	return result, err
-}
-
-// Reply calls the reply_to_conversation API operation.
-func (resource ConversationsResource) Reply(ctx context.Context, pathConversationID string, input ConversationReplyIn) (ConversationReplyOut, error) {
-	var result ConversationReplyOut
-	err := resource.client.request(ctx, "POST", "/api/v1/conversations/"+url.PathEscape(pathConversationID)+"/messages", nil, input, &result, 200)
-	return result, err
-}
-
-// SetStatus calls the set_conversation_status API operation.
-func (resource ConversationsResource) SetStatus(ctx context.Context, pathConversationID string, input ConversationStatusIn) (ConversationOut, error) {
-	var result ConversationOut
-	err := resource.client.request(ctx, "POST", "/api/v1/conversations/"+url.PathEscape(pathConversationID)+"/status", nil, input, &result, 200)
-	return result, err
-}
-
-// Log calls the log_event API operation.
 func (resource EventsResource) Log(ctx context.Context, input Event) error {
 	return resource.client.request(ctx, "POST", "/api/v1/events", nil, input, nil, 204)
 }
 
-// LogBatch calls the log_events API operation.
 func (resource EventsResource) LogBatch(ctx context.Context, input []Event) error {
 	if len(input) < 1 || len(input) > 100 {
 		return &InputError{Detail: "batch must contain 1 to 100 events"}
@@ -234,14 +530,12 @@ func (resource EventsResource) LogBatch(ctx context.Context, input []Event) erro
 	return resource.client.request(ctx, "POST", "/api/v1/events/batch", nil, input, nil, 204)
 }
 
-// Send calls the send_message API operation.
 func (resource MessagesResource) Send(ctx context.Context, input MessageIn) (MessageSentOut, error) {
 	var result MessageSentOut
 	err := resource.client.request(ctx, "POST", "/api/v1/messages", nil, input, &result, 200, 201)
 	return result, err
 }
 
-// ProductsDeleteQuery holds the documented query parameters.
 type ProductsDeleteQuery struct {
 	SKU string `json:"sku"`
 }
@@ -251,13 +545,10 @@ func (query ProductsDeleteQuery) values() url.Values {
 	values.Set("sku", fmt.Sprint(query.SKU))
 	return values
 }
-
-// Delete calls the delete_product API operation.
 func (resource ProductsResource) Delete(ctx context.Context, query ProductsDeleteQuery) error {
 	return resource.client.request(ctx, "DELETE", "/api/v1/products", query.values(), nil, nil, 204)
 }
 
-// ProductsGetQuery holds the documented query parameters.
 type ProductsGetQuery struct {
 	SKU string `json:"sku"`
 }
@@ -267,17 +558,118 @@ func (query ProductsGetQuery) values() url.Values {
 	values.Set("sku", fmt.Sprint(query.SKU))
 	return values
 }
-
-// Get calls the get_product API operation.
 func (resource ProductsResource) Get(ctx context.Context, query ProductsGetQuery) (ProductOut, error) {
 	var result ProductOut
 	err := resource.client.request(ctx, "GET", "/api/v1/products", query.values(), nil, &result, 200)
 	return result, err
 }
 
-// Upsert calls the upsert_product API operation.
+type ProductsSearchQuery struct {
+	Limit        *int64  `json:"limit"`
+	Offset       *int64  `json:"offset"`
+	Q            *string `json:"q"`
+	Category     *string `json:"category"`
+	Availability *string `json:"availability"`
+}
+
+func (query ProductsSearchQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	if query.Q != nil {
+		values.Set("q", fmt.Sprint(*query.Q))
+	}
+	if query.Category != nil {
+		values.Set("category", fmt.Sprint(*query.Category))
+	}
+	if query.Availability != nil {
+		values.Set("availability", fmt.Sprint(*query.Availability))
+	}
+	return values
+}
+func (resource ProductsResource) Search(ctx context.Context, query ProductsSearchQuery) (PagedProductSearchOut, error) {
+	var result PagedProductSearchOut
+	err := resource.client.request(ctx, "GET", "/api/v1/products", query.values(), nil, &result, 200)
+	return result, err
+}
+
 func (resource ProductsResource) Upsert(ctx context.Context, input ProductUpsertIn) (ProductOut, error) {
 	var result ProductOut
 	err := resource.client.request(ctx, "PUT", "/api/v1/products", nil, input, &result, 200, 201)
+	return result, err
+}
+
+type TasksDeleteQuery struct {
+	ID string `json:"id"`
+}
+
+func (query TasksDeleteQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("id", fmt.Sprint(query.ID))
+	return values
+}
+func (resource TasksResource) Delete(ctx context.Context, query TasksDeleteQuery) error {
+	return resource.client.request(ctx, "DELETE", "/api/v1/tasks", query.values(), nil, nil, 204)
+}
+
+type TasksGetQuery struct {
+	ID string `json:"id"`
+}
+
+func (query TasksGetQuery) values() url.Values {
+	values := make(url.Values)
+	values.Set("id", fmt.Sprint(query.ID))
+	return values
+}
+func (resource TasksResource) Get(ctx context.Context, query TasksGetQuery) (TaskOut, error) {
+	var result TaskOut
+	err := resource.client.request(ctx, "GET", "/api/v1/tasks", query.values(), nil, &result, 200)
+	return result, err
+}
+
+type TasksListQuery struct {
+	Limit      *int64  `json:"limit"`
+	Offset     *int64  `json:"offset"`
+	ExternalID *string `json:"external_id"`
+	Email      *string `json:"email"`
+	Phone      *string `json:"phone"`
+	Status     *string `json:"status"`
+}
+
+func (query TasksListQuery) values() url.Values {
+	values := make(url.Values)
+	if query.Limit != nil {
+		values.Set("limit", fmt.Sprint(*query.Limit))
+	}
+	if query.Offset != nil {
+		values.Set("offset", fmt.Sprint(*query.Offset))
+	}
+	if query.ExternalID != nil {
+		values.Set("external_id", fmt.Sprint(*query.ExternalID))
+	}
+	if query.Email != nil {
+		values.Set("email", fmt.Sprint(*query.Email))
+	}
+	if query.Phone != nil {
+		values.Set("phone", fmt.Sprint(*query.Phone))
+	}
+	if query.Status != nil {
+		values.Set("status", fmt.Sprint(*query.Status))
+	}
+	return values
+}
+func (resource TasksResource) List(ctx context.Context, query TasksListQuery) (PagedTaskOut, error) {
+	var result PagedTaskOut
+	err := resource.client.request(ctx, "GET", "/api/v1/tasks", query.values(), nil, &result, 200)
+	return result, err
+}
+
+func (resource TasksResource) Upsert(ctx context.Context, input TaskIn) (TaskOut, error) {
+	var result TaskOut
+	err := resource.client.request(ctx, "PUT", "/api/v1/tasks", nil, input, &result, 200, 201)
 	return result, err
 }

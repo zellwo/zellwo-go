@@ -31,7 +31,9 @@
             "updated_at": "2026-12-19T10:00:00Z",
             "solved_at": null,
             "external_reference": "order:93",
-            "status": "Open"
+            "status": "Open",
+            "priority": 1,
+            "assignee": null
           }
         ],
         "count": 1

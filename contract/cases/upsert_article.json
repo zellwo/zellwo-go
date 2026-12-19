@@ -1,0 +1,37 @@
+{
+  "operationId": "upsert_article",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/articles",
+    "query": {},
+    "body": {
+      "language": "en",
+      "title": "Shipping",
+      "content": "Courier delivery",
+      "external_id": "article-1",
+      "category": "delivery",
+      "published": true
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 201,
+      "body": {
+        "external_id": "article-1",
+        "slug": "shipping",
+        "category": "delivery",
+        "published": true,
+        "language": "en",
+        "title": "Shipping",
+        "content": "Courier delivery",
+        "available_languages": [
+          "en"
+        ]
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

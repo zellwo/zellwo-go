@@ -1,0 +1,19 @@
+{
+  "operationId": "delete_audience",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/audiences",
+    "query": {
+      "name": "VIPs"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 204
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

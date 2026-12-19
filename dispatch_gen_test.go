@@ -9,11 +9,84 @@ import (
 
 func (fixture contractFixture) call(t *testing.T, client *Client) (any, error) {
 	ctx := context.Background()
+	if fixture.Binding != "" {
+		fixture.OperationID = fixture.Binding
+	}
 	switch fixture.OperationID {
+	case "delete_article":
+		var query ArticlesDeleteQuery
+		fixture.decodeQuery(t, &query)
+		return nil, client.Articles.Delete(ctx, query)
+
+	case "get_article":
+		var query ArticlesGetQuery
+		fixture.decodeQuery(t, &query)
+		return client.Articles.Get(ctx, query)
+
+	case "search_articles":
+		var query ArticlesSearchQuery
+		fixture.decodeQuery(t, &query)
+		return client.Articles.Search(ctx, query)
+
+	case "upsert_article":
+		var input ArticleIn
+		fixture.decodeInput(t, &input)
+		return client.Articles.Upsert(ctx, input)
+
+	case "delete_audience":
+		var query AudiencesDeleteQuery
+		fixture.decodeQuery(t, &query)
+		return nil, client.Audiences.Delete(ctx, query)
+
+	case "get_audience":
+		var query AudiencesGetQuery
+		fixture.decodeQuery(t, &query)
+		return client.Audiences.Get(ctx, query)
+
+	case "list_audiences":
+		var query AudiencesListQuery
+		fixture.decodeQuery(t, &query)
+		return client.Audiences.List(ctx, query)
+
+	case "upsert_audience":
+		var input AudienceIn
+		fixture.decodeInput(t, &input)
+		return client.Audiences.Upsert(ctx, input)
+
+	case "get_campaign":
+		var query CampaignsGetQuery
+		fixture.decodeQuery(t, &query)
+		return client.Campaigns.Get(ctx, query)
+
+	case "list_campaigns":
+		var query CampaignsListQuery
+		fixture.decodeQuery(t, &query)
+		return client.Campaigns.List(ctx, query)
+
+	case "send_campaign":
+		var input NewsletterSendIn
+		fixture.decodeInput(t, &input)
+		return client.Campaigns.Send(ctx, input)
+
+	case "upsert_campaign":
+		var input NewsletterIn
+		fixture.decodeInput(t, &input)
+		return client.Campaigns.Upsert(ctx, input)
+
+	case "delete_company":
+		var query CompaniesDeleteQuery
+		fixture.decodeQuery(t, &query)
+		return nil, client.Companies.Delete(ctx, query)
+
 	case "get_company":
 		var query CompaniesGetQuery
 		fixture.decodeQuery(t, &query)
 		return client.Companies.Get(ctx, query)
+
+	case "search_companies":
+		var query CompaniesSearchQuery
+		fixture.decodeQuery(t, &query)
+		return client.Companies.Search(ctx, query)
 
 	case "upsert_company":
 		var input CompanyIn
@@ -29,6 +102,11 @@ func (fixture contractFixture) call(t *testing.T, client *Client) (any, error) {
 		var query ContactsGetQuery
 		fixture.decodeQuery(t, &query)
 		return client.Contacts.Get(ctx, query)
+
+	case "search_contacts":
+		var query ContactsSearchQuery
+		fixture.decodeQuery(t, &query)
+		return client.Contacts.Search(ctx, query)
 
 	case "upsert_contact":
 		var input ContactInput
@@ -55,6 +133,11 @@ func (fixture contractFixture) call(t *testing.T, client *Client) (any, error) {
 		fixture.decodeInput(t, &input)
 		return client.Conversations.Record(ctx, input)
 
+	case "update_conversation":
+		var input ConversationUpdateIn
+		fixture.decodeInput(t, &input)
+		return client.Conversations.Update(ctx, input)
+
 	case "get_conversation":
 
 		return client.Conversations.Get(ctx, fixture.PathParams["conversation_id"])
@@ -68,6 +151,11 @@ func (fixture contractFixture) call(t *testing.T, client *Client) (any, error) {
 		var input ConversationStatusIn
 		fixture.decodeInput(t, &input)
 		return client.Conversations.SetStatus(ctx, fixture.PathParams["conversation_id"], input)
+
+	case "list_events":
+		var query EventsListQuery
+		fixture.decodeQuery(t, &query)
+		return client.Events.List(ctx, query)
 
 	case "log_event":
 		var input Event
@@ -94,10 +182,35 @@ func (fixture contractFixture) call(t *testing.T, client *Client) (any, error) {
 		fixture.decodeQuery(t, &query)
 		return client.Products.Get(ctx, query)
 
+	case "search_products":
+		var query ProductsSearchQuery
+		fixture.decodeQuery(t, &query)
+		return client.Products.Search(ctx, query)
+
 	case "upsert_product":
 		var input ProductUpsertIn
 		fixture.decodeInput(t, &input)
 		return client.Products.Upsert(ctx, input)
+
+	case "delete_task":
+		var query TasksDeleteQuery
+		fixture.decodeQuery(t, &query)
+		return nil, client.Tasks.Delete(ctx, query)
+
+	case "get_task":
+		var query TasksGetQuery
+		fixture.decodeQuery(t, &query)
+		return client.Tasks.Get(ctx, query)
+
+	case "list_tasks":
+		var query TasksListQuery
+		fixture.decodeQuery(t, &query)
+		return client.Tasks.List(ctx, query)
+
+	case "upsert_task":
+		var input TaskIn
+		fixture.decodeInput(t, &input)
+		return client.Tasks.Upsert(ctx, input)
 	default:
 		t.Fatalf("unknown operation %q", fixture.OperationID)
 		return nil, nil

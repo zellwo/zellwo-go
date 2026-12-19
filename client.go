@@ -19,13 +19,17 @@ import (
 	"time"
 )
 
-const userAgent = "zellwo-go/0.1.0"
+const userAgent = "zellwo-go/0.2.0"
 
 var workspaceSlug = regexp.MustCompile(`^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$`)
 
 // Client is safe to share across goroutines when its exported resources are left intact.
 type Client struct {
 	Contacts      ContactsResource
+	Audiences     AudiencesResource
+	Articles      ArticlesResource
+	Tasks         TasksResource
+	Campaigns     CampaignsResource
 	Companies     CompaniesResource
 	Products      ProductsResource
 	Conversations ConversationsResource
@@ -101,6 +105,10 @@ func New(workspace, token string, options ...Option) (*Client, error) {
 	reads, writes := clients(config)
 	client := &Client{origin: origin, token: token, reads: reads, writes: writes, retries: config.retries}
 	client.Contacts = ContactsResource{client}
+	client.Audiences = AudiencesResource{client}
+	client.Articles = ArticlesResource{client}
+	client.Tasks = TasksResource{client}
+	client.Campaigns = CampaignsResource{client}
 	client.Companies = CompaniesResource{client}
 	client.Products = ProductsResource{client}
 	client.Conversations = ConversationsResource{client}

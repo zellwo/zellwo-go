@@ -1,0 +1,32 @@
+{
+  "operationId": "get_article",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/articles",
+    "query": {
+      "external_id": "article-1"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "external_id": "article-1",
+        "slug": "shipping",
+        "category": "delivery",
+        "published": true,
+        "language": "en",
+        "title": "Shipping",
+        "content": "Courier delivery",
+        "available_languages": [
+          "en",
+          "fr"
+        ]
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}

@@ -4,4 +4,6 @@ dist/
 build/
 __pycache__/
 .venv/
+bin/
+obj/
 .env

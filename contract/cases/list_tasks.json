@@ -1,0 +1,36 @@
+{
+  "operationId": "get_task",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "query": {
+      "external_id": "shop-42",
+      "status": "open",
+      "limit": "5"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "items": [
+          {
+            "id": "16af2b01-11ab-4000-ab12-000000000003",
+            "title": "Call Alex",
+            "description": "",
+            "status": "open",
+            "due_at": "2027-01-20T14:30:00Z",
+            "completed_at": null,
+            "assignee": null
+          }
+        ]
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  },
+  "binding": "list_tasks"
+}

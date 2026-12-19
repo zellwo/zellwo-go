@@ -1,0 +1,24 @@
+{
+  "operationId": "get_audience",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audiences",
+    "query": {
+      "name": "VIPs"
+    }
+  },
+  "pathParams": {},
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "id": "16af2b01-11ab-4000-ab12-000000000001",
+        "name": "VIPs",
+        "type": "list"
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1
+  }
+}
