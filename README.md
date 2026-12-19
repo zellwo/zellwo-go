@@ -1,4 +1,26 @@
-# Zellwo Basic API for Go
+<p align="center">
+  <a href="https://www.zellwo.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/zellwo-dark.svg">
+      <img src=".github/zellwo.svg" width="133" alt="Zellwo">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">Go SDK</h1>
+
+<p align="center">Sync contacts, log events and manage conversations with the Zellwo Basic API.</p>
+<p align="center">
+  <a href="https://github.com/zellwo/zellwo-go/releases/tag/v0.1.0">v0.1.0</a> · Go 1.23+ · <a href="LICENSE">MIT</a>
+</p>
+<p align="center">
+  <a href="https://www.zellwo.com/docs/sdk/">SDK guide</a> ·
+  <a href="https://www.zellwo.com/docs/api/">API reference</a> ·
+  <a href="examples/">Examples</a> ·
+  <a href="https://github.com/zellwo/zellwo-go/releases">Changelog</a>
+</p>
+
+## Installation
 
 This SDK requires Go 1.23 or later and uses the standard library. From your Go module run
 
@@ -6,22 +28,56 @@ This SDK requires Go 1.23 or later and uses the standard library. From your Go m
 go get github.com/zellwo/zellwo-go@v0.1.0
 ```
 
-The example below assumes a context named `ctx` and a function that returns an error.
+## Quickstart
+
+Set `ZELLWO_TOKEN` on your server and replace `acme` with your workspace. This example creates or updates a contact.
 
 ```go
-client, err := zellwo.New("acme", os.Getenv("ZELLWO_TOKEN"))
-if err != nil {
-    return err
-}
-contact, err := client.Contacts.Upsert(ctx, zellwo.ContactInput{
-    ExternalID:    zellwo.Value("shop-42"),
-    Email:         zellwo.Value("alex@example.com"),
-    EmailVerified: zellwo.Bool(false),
-})
-if err != nil {
-    return err
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+
+	"github.com/zellwo/zellwo-go"
+)
+
+func main() {
+	ctx := context.Background()
+	client, err := zellwo.New("acme", os.Getenv("ZELLWO_TOKEN"))
+	if err != nil {
+		panic(err)
+	}
+
+	contact, err := client.Contacts.Upsert(ctx, zellwo.ContactInput{
+		ExternalID:    zellwo.Value("shop-42"),
+		Email:         zellwo.Value("alex@example.com"),
+		EmailVerified: zellwo.Bool(false),
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(contact.ID)
 }
 ```
+
+## Features
+
+All 18 Basic API operations are available in v0.1.0. Use the [JavaScript widget](https://www.zellwo.com/docs/js/) for browser chat and tracking.
+
+| What you can do | Methods |
+| --- | --- |
+| Find, create, update or delete a contact. | `Contacts.Get`<br>`Contacts.Upsert`<br>`Contacts.Delete` |
+| Add a contact to a list or remove them. | `Contacts.AddToList`<br>`Contacts.RemoveFromList` |
+| Look up a company or sync its details. | `Companies.Get`<br>`Companies.Upsert` |
+| Read, sync or remove catalogue items. | `Products.Get`<br>`Products.Upsert`<br>`Products.Delete` |
+| List conversations, read a thread or record a new conversation. | `Conversations.List`<br>`Conversations.Get`<br>`Conversations.Record` |
+| Reply to a thread or change its status. | `Conversations.Reply`<br>`Conversations.SetStatus` |
+| Send an email or SMS. | `Messages.Send` |
+| Log one event or a batch of up to 100. | `Events.Log`<br>`Events.LogBatch` |
+
+## Working with the client
 
 Import `github.com/zellwo/zellwo-go`. Use a workspace slug or an HTTPS origin and keep the bearer token on the server. Create one client per workspace. Replace a rotated token by constructing a new client. Use an active workspace widget key as required by the API to ingest events.
 
@@ -33,4 +89,6 @@ For paged conversations, use the offset and limit query fields. Advance the offs
 
 Run `go run ./examples/workflows` for mocked contact, event, catalogue, message, conversation, pagination and error-handling examples. Run `go test ./...` from this directory in the project checkout to replay the shared contract fixtures.
 
-See the [Basic API reference](https://www.zellwo.com/docs/api/) for authentication and field definitions. This SDK is available under the [MIT license](LICENSE).
+## License
+
+[MIT](LICENSE) © Zellwo.
