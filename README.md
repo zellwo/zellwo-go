@@ -97,8 +97,8 @@ Run `go run ./examples/workflows` for mocked contact, event, catalogue, message,
 
 <p align="center"><strong>Zellwo SDKs on GitHub</strong></p>
 <p align="center">
-  <a href="https://github.com/zellwo/zellwo-python"><img alt="" src=".github/sdk/python.svg" width="24" height="24" align="absmiddle">&nbsp;Python</a> &nbsp;
-  <a href="https://github.com/zellwo/zellwo-node"><img alt="" src=".github/sdk/typescript.svg" width="24" height="24" align="absmiddle">&nbsp;TypeScript</a> &nbsp;
-  <a href="https://github.com/zellwo/zellwo-php"><img alt="" src=".github/sdk/php.svg" width="24" height="24" align="absmiddle">&nbsp;PHP</a> &nbsp;
-  <a href="https://github.com/zellwo/zellwo-go"><img alt="" src=".github/sdk/go.svg" width="24" height="24" align="absmiddle">&nbsp;Go</a>
+  <a href="https://github.com/zellwo/zellwo-python"><img alt="" src=".github/sdk/python.svg" width="20" height="20" align="absmiddle">&nbsp;Python</a>
+  <a href="https://github.com/zellwo/zellwo-node"><img alt="" src=".github/sdk/typescript.svg" width="20" height="20" align="absmiddle">&nbsp;TypeScript</a>
+  <a href="https://github.com/zellwo/zellwo-php"><img alt="" src=".github/sdk/php.svg" width="20" height="20" align="absmiddle">&nbsp;PHP</a>
+  <a href="https://github.com/zellwo/zellwo-go"><img alt="" src=".github/sdk/go.svg" width="20" height="20" align="absmiddle">&nbsp;Go</a>
 </p>
