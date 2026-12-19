@@ -25,7 +25,7 @@
 This SDK requires Go 1.23 or later and uses the standard library. From your Go module run
 
 ```sh
-go get github.com/zellwo/zellwo-go@v0.1.0
+go get github.com/zellwo/zellwo-go
 ```
 
 ## Quickstart
