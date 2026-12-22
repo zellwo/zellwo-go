@@ -19,9 +19,14 @@ import (
 	"time"
 )
 
-const userAgent = "zellwo-go/0.2.0"
+const userAgent = "zellwo-go/0.3.0"
 
 var workspaceSlug = regexp.MustCompile(`^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$`)
+
+var (
+	apiPath    = regexp.MustCompile(`^/api/(?:[A-Za-z0-9._~!$&'()*+,;=:@/-]|%[0-9A-Fa-f]{2})*$`)
+	dotSegment = regexp.MustCompile(`(?i)(?:/|%2f|%5c)(?:\.|%2e){1,2}(?:/|%2f|%5c|$)`)
+)
 
 // Client is safe to share across goroutines when its exported resources are left intact.
 type Client struct {
@@ -186,6 +191,23 @@ func (err *ResponseError) Error() string {
 	return fmt.Sprintf("zellwo received an invalid HTTP %d response body", err.Status)
 }
 
+// Request calls any API path the token may use and decodes its JSON into result.
+// Paths and answers are not covered by SDK versioning. An empty answer leaves
+// result unchanged and a nil result discards the body. When ctx has a deadline
+// it replaces the client timeout for this call.
+func (client *Client) Request(ctx context.Context, method, path string, query url.Values, body, result any) error {
+	// Keep the token on the workspace host: no origin, query, fragment or dot segment, also percent-encoded.
+	if !apiPath.MatchString(path) || dotSegment.MatchString(path) {
+		return &InputError{"expected a percent-encoded path under /api/ without a query, fragment or dot segments"}
+	}
+	call := *client
+	if _, ok := ctx.Deadline(); ok {
+		call.reads.Timeout, call.writes.Timeout = 0, 0
+	}
+	return call.request(ctx, method, path, query, body, result)
+}
+
+// request accepts any success status and any JSON when no success status is named.
 func (client *Client) request(ctx context.Context, method, path string, query url.Values, input, result any, success ...int) error {
 	var payload []byte
 	if input != nil {
@@ -276,7 +298,7 @@ func readResponse(response *http.Response, result any, success []int) error {
 		}
 		return failure
 	}
-	if !slices.Contains(success, status) {
+	if len(success) != 0 && !slices.Contains(success, status) {
 		return &ResponseError{Status: status}
 	}
 	if status == http.StatusNoContent {
@@ -285,6 +307,15 @@ func readResponse(response *http.Response, result any, success []int) error {
 	data, err := io.ReadAll(response.Body)
 	if err != nil {
 		return &TransportError{err}
+	}
+	if len(success) == 0 {
+		if len(data) == 0 || result == nil {
+			return nil
+		}
+		if !json.Valid(data) || decode(data, result) != nil {
+			return &ResponseError{Status: status}
+		}
+		return nil
 	}
 	if !json.Valid(data) || bytes.Equal(bytes.TrimSpace(data), []byte("null")) || decode(data, result) != nil {
 		return &ResponseError{Status: status}

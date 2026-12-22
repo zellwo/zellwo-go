@@ -5,6 +5,8 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/url"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -132,5 +134,93 @@ func TestResponseBoundaries(t *testing.T) {
 				t.Fatalf("got %d attempts", attempts)
 			}
 		})
+	}
+}
+
+func TestRequestAnswers(t *testing.T) {
+	object := map[string]any{"id": "1"}
+	for _, test := range []struct {
+		name, body string
+		status     int
+		want       any
+	}{
+		{name: "object", body: `{"id":"1"}`, status: 200, want: object},
+		{name: "list", body: `[{"id":"1"}]`, status: 202, want: []any{object}},
+		{name: "no content", status: 204},
+		{name: "empty", status: 200},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			client, err := New("acme", "test-token", WithHTTPClient(&http.Client{Transport: roundTripFunc(func(request *http.Request) (*http.Response, error) {
+				if request.URL.String() != "https://acme.zellwo.com/api/v1/contacts?q=a%2Bb" || request.Header.Get("Authorization") != "Bearer test-token" {
+					t.Fatalf("unexpected request %s", request.URL)
+				}
+				return &http.Response{StatusCode: test.status, Body: io.NopCloser(strings.NewReader(test.body))}, nil
+			})}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var result any
+			if err := client.Request(context.Background(), http.MethodGet, "/api/v1/contacts", url.Values{"q": {"a+b"}}, nil, &result); err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(result, test.want) {
+				t.Fatalf("got %#v, want %#v", result, test.want)
+			}
+		})
+	}
+}
+
+func TestRequestWritesOnceAndUsesTheContextDeadline(t *testing.T) {
+	attempts, body := 0, ""
+	refuse := roundTripFunc(func(request *http.Request) (*http.Response, error) {
+		attempts++
+		data, _ := io.ReadAll(request.Body)
+		body = string(data)
+		return &http.Response{StatusCode: 503, Body: io.NopCloser(strings.NewReader(`{"detail":"Refused","field":"email"}`))}, nil
+	})
+	client, err := New("acme", "test-token", WithHTTPClient(&http.Client{Transport: refuse}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = client.Request(context.Background(), http.MethodPost, "/api/v1/contacts", nil, map[string]any{"id": 1}, nil)
+	var failure *APIError
+	if !errors.As(err, &failure) || *failure != (APIError{503, "Refused", "email"}) || attempts != 1 || body != `{"id":1}` {
+		t.Fatalf("got %#v after %d attempts with %s", err, attempts, body)
+	}
+	slow := roundTripFunc(func(request *http.Request) (*http.Response, error) {
+		select {
+		case <-request.Context().Done():
+			return nil, request.Context().Err()
+		case <-time.After(60 * time.Millisecond):
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("[]"))}, nil
+		}
+	})
+	client, err = New("acme", "test-token", WithHTTPClient(&http.Client{Transport: slow}), WithTimeout(10*time.Millisecond), WithGETRetries(0))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := client.Request(context.Background(), http.MethodGet, "/api/v1/contacts", nil, nil, nil); !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("client timeout was not applied: %v", err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := client.Request(ctx, http.MethodGet, "/api/v1/contacts", nil, nil, nil); err != nil {
+		t.Fatalf("context deadline did not replace the client timeout: %v", err)
+	}
+}
+
+func TestRequestRefusesForeignPaths(t *testing.T) {
+	client, err := New("acme", "test-token", WithHTTPClient(&http.Client{Transport: roundTripFunc(func(request *http.Request) (*http.Response, error) {
+		t.Fatalf("unexpected request %s", request.URL)
+		return nil, nil
+	})}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{"https://other.example.com/api/x", "//other.example.com/api/x", "/other", "/api", "/api/../admin", "/api/v1/..", "/api/%2e%2E/admin", "/api/v1/.%2e%2fadmin", "/api/x%5c..%5cadmin", "/api/x\\..\\admin", "/api/x?a=1", "/api/x#a", "/api/x y", "/api/x%2", "/api/x\n"} {
+		var refused *InputError
+		if err := client.Request(context.Background(), http.MethodGet, path, nil, nil, nil); !errors.As(err, &refused) {
+			t.Fatalf("%q was not refused: %v", path, err)
+		}
 	}
 }

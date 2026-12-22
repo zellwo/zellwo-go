@@ -543,10 +543,28 @@ func (value *ErrorOut) UnmarshalJSON(data []byte) error {
 }
 
 type EventOut struct {
-	CreatedAt  string         `json:"created_at"`
-	EventType  string         `json:"event_type"`
-	ID         string         `json:"id"`
-	Properties map[string]any `json:"properties"`
+	CreatedAt  string            `json:"created_at"`
+	EventType  string            `json:"event_type"`
+	ID         string            `json:"id"`
+	Properties map[string]any    `json:"properties"`
+	Refunded   *Nullable[string] `json:"refunded,omitempty"`
+}
+
+func (value *EventOut) UnmarshalJSON(data []byte) error {
+	type wire EventOut
+	var decoded wire
+	if err := decode(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if string(fields["refunded"]) == "null" {
+		decoded.Refunded = Null[string]()
+	}
+	*value = EventOut(decoded)
+	return nil
 }
 
 type Event struct {

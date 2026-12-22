@@ -11,7 +11,7 @@
 
 <p align="center">Manage contacts, conversations, articles and newsletters with the Zellwo Basic API.</p>
 <p align="center">
-  <a href="https://github.com/zellwo/zellwo-go/releases/tag/v0.2.0">v0.2.0</a> · Go 1.23+ · <a href="LICENSE">MIT</a>
+  <a href="https://github.com/zellwo/zellwo-go/releases/tag/v0.3.0">v0.3.0</a> · Go 1.23+ · <a href="LICENSE">MIT</a>
 </p>
 <p align="center">
   <a href="https://www.zellwo.com/docs/sdk/">SDK guide</a> ·
@@ -33,9 +33,9 @@
 
 ## Installation
 
-SDK 0.2.0 supports Zellwo Basic API 1.2.0 with 40 methods across 10 resources. Use a single request to save a signup, record a support form with a private note, publish an article or schedule a newsletter.
+SDK 0.3.0 supports Zellwo Basic API 1.3.0 with 40 methods across 10 resources. Use a single request to save a signup, record a support form with a private note, publish an article or schedule a newsletter.
 
-The SDK calls the Basic API only. Each method sends one workspace request. Zellwo applies the same permissions, consent and delivery rules as the workspace UI. The Advanced API provides the full set of workspace actions.
+The typed methods call the Basic API. Each method sends one workspace request. Zellwo applies the same permissions, consent and delivery rules as the workspace UI. For a call without a typed method see [Any other API path](#any-other-api-path).
 
 This SDK requires Go 1.23 or later and uses the standard library. From your Go module run
 
@@ -131,6 +131,17 @@ GETs retry transient transport errors and HTTP 429, 500, 502, 503 and 504 up to 
 For paged reads, use the offset and limit query fields. Advance the offset by the number of items received and stop on an empty page. Batch events accept 1 to 100 items. Sending, ingesting events and recording conversations can trigger automation. Deleting a contact or manually managed product can permanently remove it. Writes use one SDK attempt. Replay only keyed contact sends and conversation records with the original key and body. Check the thread before repeating an uncertain reply or note. A queued send can fail later.
 
 Run `go run ./examples/workflows` for mocked contact, event, catalogue, form, article, message, conversation, pagination and error-handling examples. Run `go test ./...` from this directory in the project checkout to replay the shared contract fixtures.
+
+## Any other API path
+
+`client.Request` calls any API path the token may use, over the same connection, token and error types as the typed methods.
+
+```go
+var page map[string]any
+err := client.Request(ctx, http.MethodGet, "/api/v1/contacts", url.Values{"q": {"alex"}}, nil, &page)
+```
+
+Paths and answers called this way are not covered by SDK versioning. See the [API reference](https://www.zellwo.com/docs/api/). The path starts with `/api/` and carries no host, query, fragment or `..` segment. Percent-encode its values. `result` takes any JSON, stays unchanged when the answer is empty, and can be nil. A deadline on `ctx` replaces the client timeout for this call, so it can be shorter or longer. Only GET is ever retried.
 
 See the [Basic API reference](https://www.zellwo.com/docs/api/) for authentication and field definitions. This SDK is available under the [MIT license](LICENSE).
 
